@@ -79,6 +79,8 @@ Use `postMessage` to communicate with `embedIframe.contentWindow`. For all comma
     
     The `data` variable can be an array, or a [DataFile object](https://microsoft.github.io/SandDance/docs/sanddance-explorer/v4/interfaces/DataFile.html). 
     
+    To discard snapshots from the previous dataset, pass `options: { resetSnapshots: true }` in the load message. Snapshots supplied by the incoming data file take precedence.
+
     Notable optional parameters:
 
     * The `props` member, of type [Explorer Props](https://microsoft.github.io/SandDance/docs/sanddance-explorer/v4/interfaces/Props.html), here is shown used to specify the dark color theme, initially close the sidebar, and use the advanced renderer: 
