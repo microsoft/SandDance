@@ -63,6 +63,8 @@ import Snapshot = SandDance.types.Snapshot;
 import { setInsightBackgroundImage } from './dialogs/backgroundImageEditor';
 
 export interface Options {
+    /** Clear previous snapshots when loading data without its own snapshots. */
+    resetSnapshots?: boolean;
     chartPrefs?: Prefs;
     tooltipExclusions?: string[];
     setup?: SandDance.types.Setup;
@@ -492,12 +494,14 @@ function _Explorer(_props: Props) {
                     const selectedItemIndex = { ...this.state.selectedItemIndex };
                     const sideTabId = SideTabId.ChartType;
                     resetSelectedItemIndex(selectedItemIndex);
+                    const resetSnapshots = (optionsOrPrefs as Options)?.resetSnapshots;
                     const newState: Partial<State> = {
                         camera: undefined,
                         columns: {},
                         dataFile,
                         dataContent,
-                        snapshots: dataContent.snapshots || this.state.snapshots,
+                        snapshots: dataContent.snapshots || (resetSnapshots ? [] : this.state.snapshots),
+                        selectedSnapshotIndex: resetSnapshots || dataContent.snapshots ? -1 : this.state.selectedSnapshotIndex,
                         autoCompleteDistinctValues: {},
                         filteredData: null,
                         tooltipExclusions: (optionsOrPrefs && (optionsOrPrefs as Options).tooltipExclusions) || [],
