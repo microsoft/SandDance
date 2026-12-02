@@ -31,6 +31,9 @@
     "regenerator-runtime": "^0.13.3",
     "vega": "^6.2.0"
   },
+  "overrides": {
+    "websocket-driver": "^0.8.0"
+  },
   "devDependencies": {
     "@msrvida/fluentui-react-cdn-typings": "file:../fluentui-react-cdn-typings",
     "@types/react": ">=16.8.0 <18.0.0",
