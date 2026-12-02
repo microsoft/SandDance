@@ -498,7 +498,7 @@ function _Explorer(_props: Props) {
                     const newState: Partial<State> = {
                         camera: undefined,
                         columns: {},
-                        dataFile,
+                        dataFile: dataContent.type ? { ...dataFile, type: dataContent.type } : dataFile,
                         dataContent,
                         snapshots: dataContent.snapshots || (resetSnapshots ? [] : this.state.snapshots),
                         selectedSnapshotIndex: resetSnapshots || dataContent.snapshots ? -1 : this.state.selectedSnapshotIndex,
@@ -1287,6 +1287,11 @@ function _Explorer(_props: Props) {
                                                 bingSearchDisabled={this.props.bingSearchDisabled}
                                                 onUpdateColumnTypes={columnTypes => {
                                                     this.load(this.state.dataFile, null, { prefs: this.prefs, columnTypes });
+                                                }}
+                                                dataFile={this.state.dataFile}
+                                                onReloadFileType={type => {
+                                                    const dataFile = { ...this.state.dataFile, type, noTypeGuess: true };
+                                                    this.load(dataFile, null, { prefs: this.prefs });
                                                 }}
                                             />
                                         );
