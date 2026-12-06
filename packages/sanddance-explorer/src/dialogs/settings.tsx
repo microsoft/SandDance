@@ -130,6 +130,16 @@ function defaultDataRefType(datafile: DataFile) {
     return DataRefType.none;
 }
 
+function copyVegaSpec() {
+    const pre = document.getElementById('sanddance-vega-spec') as HTMLPreElement;
+    const range = document.createRange();
+    range.selectNode(pre);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    document.execCommand('copy');
+}
+
 function initState(props: Props): State {
     return {
         showSystemDialog: false,
@@ -289,15 +299,7 @@ function _Settings(_props: Props) {
                                     key="copy"
                                     iconProps={{ iconName: 'Copy' }}
                                     text={strings.buttonCopyToClipboard}
-                                    onClick={() => {
-                                        const pre = document.getElementById('sanddance-vega-spec') as HTMLPreElement;
-                                        const range = document.createRange();
-                                        range.selectNode(pre);
-                                        const selection = window.getSelection();
-                                        selection.removeAllRanges();
-                                        selection.addRange(range);
-                                        document.execCommand('copy');
-                                    }}
+                                    onClick={copyVegaSpec}
                                 />
                             ),
                             (
@@ -305,9 +307,9 @@ function _Settings(_props: Props) {
                                     key="edit"
                                     iconProps={{ iconName: 'OpenInNewWindow' }}
                                     text={strings.buttonLaunchVegaEditor}
-                                    onClick={() => {
-                                        window.open('https://vega.github.io/editor/', '_blank');
-                                    }}
+                                    href="https://vega.github.io/editor/"
+                                    target="_blank"
+                                    onClick={copyVegaSpec}
                                 />
                             ),
                         ]}
