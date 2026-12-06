@@ -157,9 +157,13 @@ export class Scatter extends Layout {
 
         const globalScales: GlobalScales = { showAxes, scales: {} };
         const zValue = z ? `scale(${JSON.stringify(names.zScale)}, datum[${JSON.stringify(z.name)}])` : null;
-        const sizeValueSignal = qsize ?
-            `scale(${JSON.stringify(names.sizeScale)}, datum[${JSON.stringify(qsize.name)}]) * ${SignalNames.PointScale}`
-            : SignalNames.PointScale;
+        let sizeValueSignal: string = SignalNames.PointScale;
+        if (qsize) {
+            const pointScale = SignalNames.PointScale;
+            const scaledSize = `scale(${JSON.stringify(names.sizeScale)}, datum[${JSON.stringify(qsize.name)}]) * ${pointScale}`;
+            const maxSize = `max(1, ${names.sizeRange} * ${pointScale})`;
+            sizeValueSignal = `min(max(1, ${scaledSize}), ${maxSize})`;
+        }
 
         const update: RectEncodeEntry = {
             height: [
