@@ -5,7 +5,7 @@ import { strings } from './language';
 import { DataSource, DataSourceSnapshot, DataSourceType } from './types';
 import { invalidUrlError } from './url';
 import { FluentUITypes } from '@msrvida/fluentui-react-cdn-typings';
-import { controls, DataFileType } from '@msrvida/sanddance-explorer';
+import { controls, DataFileType, parseExportedHtml } from '@msrvida/sanddance-explorer';
 import * as React from 'react';
 
 export interface Props {
@@ -124,10 +124,28 @@ export class DataSourcePicker extends React.Component<DialogProps, State> {
         if (e.target.files) {
             const file = e.target.files[0];
             const split = file.name.split('.');
-            const type = split[split.length - 1] as DataFileType;
-            if (DataSourcePicker.urlTypes.indexOf(type) >= 0) {
+            const type = split[split.length - 1].toLowerCase() as DataFileType;
+            const isHtml = (type as string) === 'html' || (type as string) === 'htm';
+            if (isHtml || DataSourcePicker.urlTypes.indexOf(type) >= 0) {
                 const reader = new FileReader();
                 reader.onload = () => {
+                    if (isHtml) {
+                        const parsed = parseExportedHtml(reader.result as string);
+                        if (!parsed) {
+                            this.setState({ uploadFormatError: 'This HTML file does not contain exported SandDance data.' });
+                            return;
+                        }
+                        const ds: DataSource = {
+                            dataSourceType: 'local',
+                            displayName: parsed.dataFile.displayName || file.name,
+                            id: file.name,
+                            rawText: parsed.rawText,
+                            snapshots: parsed.dataFile.snapshots,
+                            type: parsed.dataFile.type || 'csv',
+                        };
+                        this.changeDataSource(ds);
+                        return;
+                    }
                     const id = file.name;
                     const displayName = file.name;
                     const rawText = reader.result as string;
@@ -203,7 +221,7 @@ export class DataSourcePicker extends React.Component<DialogProps, State> {
                 }}
             >
                 <input
-                    type="file"
+                    accept=".csv,.tsv,.json,.topojson,.html,.htm" type="file"
                     onChange={e => this.upload(e)}
                     disabled={this.state.working}
                 />

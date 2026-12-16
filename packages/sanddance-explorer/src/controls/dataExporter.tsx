@@ -224,8 +224,12 @@ function columnReplacer(name: string, value: any) {
 
 function embedScript(csv: string, displayName: string, snapshots?: Snapshot[]) {
     const dataFile: DataFile = { type: 'csv', displayName, snapshots };
-    return `<pre id='csv-data' style='display:none'>${csv}</pre>
-    <script>SandDanceEmbed.load(Object.assign({rawText: document.getElementById('csv-data').innerText}, ${JSON.stringify(dataFile)}))</script>`;
+    const escapedCsv = csv
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    return `<pre id='csv-data' style='display:none'>${escapedCsv}</pre>
+    <script>SandDanceEmbed.load(Object.assign({rawText: document.getElementById('csv-data').innerText}, ${JSON.stringify(dataFile).replace(/</g, '\\u003c')}))</script>`;
 }
 
 export function getEmbedHTML(data: object[], displayName: string, snapshots?: Snapshot[]) {
