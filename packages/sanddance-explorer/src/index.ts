@@ -7,6 +7,7 @@ import * as controls from './controls';
 
 export { controls };
 export { getEmbedHTML } from './controls/dataExporter';
+export { ExportedHtmlData, parseExportedHtml } from './controls/parseExportedHtml';
 export { ColorSettings, DataContent, DataExportType, DataFile, DataFileType, SettingsGroup, SideTabId, ViewerOptions } from './interfaces';
 export { use } from './base';
 export { capabilities } from './canvas';
