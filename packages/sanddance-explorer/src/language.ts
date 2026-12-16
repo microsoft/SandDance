@@ -115,6 +115,7 @@ export const strings = {
     labelSnapshots: 'Snapshots',
     labelSnapshotSettingThumbnailWidth: 'Thumbnail image width',
     labelSearch: 'Select by search',
+    labelSearchColumns: 'Search columns',
     labelSearchClause: 'Clause',
     labelSearchColumn: 'Field',
     labelSearchOperator: 'Operator',
