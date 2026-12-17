@@ -222,6 +222,9 @@ function columnReplacer(name: string, value: any) {
     return value === null ? '' : value;
 }
 
+// For HTML round trips, import { escapeText, decodeHTML } from 'entities'.
+// Export CSV into <pre> with escapeText(csv); import its encoded text with decodeHTML(text).
+// These helpers are for HTML text, not JSON embedded in a <script>.
 function embedScript(csv: string, displayName: string, snapshots?: Snapshot[]) {
     const dataFile: DataFile = { type: 'csv', displayName, snapshots };
     return `<pre id='csv-data' style='display:none'>${csv}</pre>

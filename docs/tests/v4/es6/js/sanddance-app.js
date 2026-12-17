@@ -1212,7 +1212,16 @@
 	function Color$2() {}
 	var darker = .7;
 	var brighter = 1 / darker;
-	var reI = "\\s*([+-]?\\d+)\\s*", reN = "\\s*([+-]?(?:\\d*\\.)?\\d+(?:[eE][+-]?\\d+)?)\\s*", reP = "\\s*([+-]?(?:\\d*\\.)?\\d+(?:[eE][+-]?\\d+)?)%\\s*", reHex = /^#([0-9a-f]{3,8})$/, reRgbInteger = new RegExp(`^rgb\\(${reI},${reI},${reI}\\)$`), reRgbPercent = new RegExp(`^rgb\\(${reP},${reP},${reP}\\)$`), reRgbaInteger = new RegExp(`^rgba\\(${reI},${reI},${reI},${reN}\\)$`), reRgbaPercent = new RegExp(`^rgba\\(${reP},${reP},${reP},${reN}\\)$`), reHslPercent = new RegExp(`^hsl\\(${reN},${reP},${reP}\\)$`), reHslaPercent = new RegExp(`^hsla\\(${reN},${reP},${reP},${reN}\\)$`);
+	var reI = "\\s*([+-]?\\d+)\\s*";
+	var reN = "\\s*([+-]?(?:\\d*\\.)?\\d+(?:[eE][+-]?\\d+)?)\\s*";
+	var reP = "\\s*([+-]?(?:\\d*\\.)?\\d+(?:[eE][+-]?\\d+)?)%\\s*";
+	var reHex = /^#([0-9a-f]{3,8})$/;
+	var reRgbInteger = new RegExp(`^rgb\\(${reI},${reI},${reI}\\)$`);
+	var reRgbPercent = new RegExp(`^rgb\\(${reP},${reP},${reP}\\)$`);
+	var reRgbaInteger = new RegExp(`^rgba\\(${reI},${reI},${reI},${reN}\\)$`);
+	var reRgbaPercent = new RegExp(`^rgba\\(${reP},${reP},${reP},${reN}\\)$`);
+	var reHslPercent = new RegExp(`^hsl\\(${reN},${reP},${reP}\\)$`);
+	var reHslaPercent = new RegExp(`^hsla\\(${reN},${reP},${reP},${reN}\\)$`);
 	var named = {
 		aliceblue: 15792383,
 		antiquewhite: 16444375,
@@ -1531,7 +1540,14 @@
 	var degrees$3 = 180 / Math.PI;
 	//#endregion
 	//#region ../../node_modules/d3-color/src/lab.js
-	var K = 18, Xn = .96422, Yn = 1, Zn = .82521, t0$2 = 4 / 29, t1$1 = 6 / 29, t2 = 3 * t1$1 * t1$1, t3 = t1$1 * t1$1 * t1$1;
+	var K = 18;
+	var Xn = .96422;
+	var Yn = 1;
+	var Zn = .82521;
+	var t0$2 = 4 / 29;
+	var t1$1 = 6 / 29;
+	var t2 = 3 * t1$1 * t1$1;
+	var t3 = t1$1 * t1$1 * t1$1;
 	function labConvert(o) {
 		if (o instanceof Lab) return new Lab(o.l, o.a, o.b, o.opacity);
 		if (o instanceof Hcl) return hcl2lab(o);
@@ -1614,7 +1630,14 @@
 	}));
 	//#endregion
 	//#region ../../node_modules/d3-color/src/cubehelix.js
-	var A = -.14861, B$1 = 1.78277, C$1 = -.29227, D$1 = -.90649, E = 1.97294, ED = E * D$1, EB = E * B$1, BC_DA = B$1 * C$1 - D$1 * A;
+	var A = -.14861;
+	var B$1 = 1.78277;
+	var C$1 = -.29227;
+	var D$1 = -.90649;
+	var E = 1.97294;
+	var ED = E * D$1;
+	var EB = E * B$1;
+	var BC_DA = B$1 * C$1 - D$1 * A;
 	function cubehelixConvert(o) {
 		if (o instanceof Cubehelix) return new Cubehelix(o.h, o.s, o.l, o.opacity);
 		if (!(o instanceof Rgb)) o = rgbConvert(o);
@@ -7433,9 +7456,9 @@
 		zoom(zoomDelta, x, y) {
 			this.unproject(this._vec3, x, y, 1);
 			normalize$5(this._vec3, this._vec3);
-			const distance$2 = zoomDelta * distance(this._combinedPosition, this.modelPosition);
+			const distance$1 = zoomDelta * distance(this._combinedPosition, this.modelPosition);
 			transformQuat(this._vec3, this._vec3, this._orbitRotation);
-			this._zoom(this._vec3, distance$2);
+			this._zoom(this._vec3, distance$1);
 		}
 		_twist(axis, angle) {}
 		twist(angle, x, y) {}
@@ -7472,8 +7495,8 @@
 			transformMat4$2(position, position, this._inverseVMatrices[0]);
 		}
 		translate(translationDelta) {
-			const distance$1 = distance(this.modelPosition, this._combinedPosition);
-			const height = 2 * Math.tan(this._core.config.fov / 2) * distance$1 / this.height;
+			const distance$2 = distance(this.modelPosition, this._combinedPosition);
+			const height = 2 * Math.tan(this._core.config.fov / 2) * distance$2 / this.height;
 			set$8(this._vec3, height * translationDelta[0], -height * translationDelta[1], 0);
 			transformQuat(this._vec3, this._vec3, this._combinedRotation);
 			transformQuat(this._vec3, this._vec3, this._orbitRotation);
@@ -10370,7 +10393,7 @@ f 5/6/6 1/12/6 8/11/6`;
 	*/
 	var Quad$2 = class {
 		static positions(transform) {
-			const positions = new Float32Array(12);
+			const positions = /* @__PURE__ */ new Float32Array(12);
 			const position = create$6();
 			for (let i = 0; i < 4; i++) {
 				set$8(position, this.POSITIONS[i * 3], this.POSITIONS[i * 3 + 1], this.POSITIONS[i * 3 + 2]);
@@ -19857,7 +19880,7 @@ f 5/6/6 1/12/6 8/11/6`;
 			this._config = new Config$1();
 			this._quad = new Quad$1();
 			this._lasso = new Lasso$2();
-			this._pickedPixels = new Uint8Array(4);
+			this._pickedPixels = /* @__PURE__ */ new Uint8Array(4);
 			this._pickedIdColor = create$5();
 			this._mat3 = create$8();
 			this._directionToCamera = create$6();
@@ -23384,7 +23407,7 @@ f 5/6/6 1/12/6 8/11/6`;
 			this._config = new Config();
 			this._quad = new Quad();
 			this._lasso = new Lasso();
-			this._pickedPixels = new Uint8Array(4);
+			this._pickedPixels = /* @__PURE__ */ new Uint8Array(4);
 			this._pickedIdColor = create$5();
 			this._position = create$6();
 			this._direction = create$6();
@@ -26799,7 +26822,10 @@ f 5/6/6 1/12/6 8/11/6`;
 				}
 				cam(tm);
 			}
-			if (cameraTransitioner.isTransitioning) cam(cameraTransitioner.elapse(elapsedTime, transitionDurations.view, true));
+			if (cameraTransitioner.isTransitioning) {
+				const t = cameraTransitioner.elapse(elapsedTime, transitionDurations.view, true);
+				cam(t);
+			}
 		};
 	}
 	function setTransitionTimeAxesVisibility(transistion2dOnly, core) {
@@ -28558,7 +28584,7 @@ f 5/6/6 1/12/6 8/11/6`;
 	//#region ../../node_modules/d3-array/src/fsum.js
 	var Adder = class {
 		constructor() {
-			this._partials = new Float64Array(32);
+			this._partials = /* @__PURE__ */ new Float64Array(32);
 			this._n = 0;
 		}
 		add(x) {
@@ -28679,7 +28705,9 @@ f 5/6/6 1/12/6 8/11/6`;
 	}
 	//#endregion
 	//#region ../../node_modules/d3-array/src/ticks.js
-	var e10 = Math.sqrt(50), e5 = Math.sqrt(10), e2 = Math.sqrt(2);
+	var e10 = Math.sqrt(50);
+	var e5 = Math.sqrt(10);
+	var e2 = Math.sqrt(2);
 	function tickSpec(start, stop, count) {
 		const step = (stop - start) / Math.max(0, count), power = Math.floor(Math.log10(step)), error = step / Math.pow(10, power), factor = error >= e10 ? 10 : error >= e5 ? 5 : error >= e2 ? 2 : 1;
 		let i1, i2, inc;
@@ -29085,7 +29113,8 @@ f 5/6/6 1/12/6 8/11/6`;
 	}
 	//#endregion
 	//#region ../../node_modules/d3-interpolate/src/string.js
-	var reA = /[-+]?(?:\d+\.?\d*|\.?\d+)(?:[eE][-+]?\d+)?/g, reB = new RegExp(reA.source, "g");
+	var reA = /[-+]?(?:\d+\.?\d*|\.?\d+)(?:[eE][-+]?\d+)?/g;
+	var reB = new RegExp(reA.source, "g");
 	function zero$2(b) {
 		return function() {
 			return b;
@@ -29649,7 +29678,8 @@ f 5/6/6 1/12/6 8/11/6`;
 	}
 	//#endregion
 	//#region ../../node_modules/d3-format/src/locale.js
-	var map$3 = Array.prototype.map, prefixes$1 = [
+	var map$3 = Array.prototype.map;
+	var prefixes$1 = [
 		"y",
 		"z",
 		"a",
@@ -30142,7 +30172,8 @@ f 5/6/6 1/12/6 8/11/6`;
 	}
 	//#endregion
 	//#region ../../node_modules/d3-time/src/interval.js
-	var t0$1 = /* @__PURE__ */ new Date(), t1 = /* @__PURE__ */ new Date();
+	var t0$1 = /* @__PURE__ */ new Date();
+	var t1 = /* @__PURE__ */ new Date();
 	function timeInterval$1(floori, offseti, count, field) {
 		function interval(date) {
 			return floori(date = arguments.length === 0 ? /* @__PURE__ */ new Date() : /* @__PURE__ */ new Date(+date)), date;
@@ -30841,7 +30872,10 @@ f 5/6/6 1/12/6 8/11/6`;
 		"-": "",
 		"_": " ",
 		"0": "0"
-	}, numberRe = /^\s*\d+/, percentRe = /^%/, requoteRe = /[\\^$*+?|[\]().{}]/g;
+	};
+	var numberRe = /^\s*\d+/;
+	var percentRe = /^%/;
+	var requoteRe = /[\\^$*+?|[\]().{}]/g;
 	function pad$2(value, fill, width) {
 		var sign = value < 0 ? "-" : "", string = (sign ? -value : value) + "", length = string.length;
 		return sign + (length < width ? new Array(width - length + 1).join(fill) + string : string);
@@ -31391,7 +31425,8 @@ f 5/6/6 1/12/6 8/11/6`;
 					}[transition.dimension];
 					const values = new Float64Array(currentData.length);
 					currentData.forEach((datum, i) => {
-						values[i] = positions[datum[GL_ORDINAL]];
+						const glOrdinal = datum[GL_ORDINAL];
+						values[i] = positions[glOrdinal];
 					});
 					const stats = getStats(values, null, "number", true);
 					const scale = linear$1(range).domain([stats.min, stats.max]);
@@ -34488,7 +34523,7 @@ f 5/6/6 1/12/6 8/11/6`;
 	* Copyright (c) Microsoft Corporation.
 	* Licensed under the MIT License.
 	*/
-	var version$2 = "4.1.9";
+	var version$2 = "4.1.10";
 	//#endregion
 	//#region ../sanddance-explorer/dist/es6/dialogs/settings.js
 	/*!
@@ -35454,7 +35489,8 @@ f 5/6/6 1/12/6 8/11/6`;
 	}
 	//#endregion
 	//#region ../sanddance-explorer/node_modules/d3-format/src/locale.js
-	var map$1 = Array.prototype.map, prefixes = [
+	var map$1 = Array.prototype.map;
+	var prefixes = [
 		"y",
 		"z",
 		"a",
@@ -40677,12 +40713,14 @@ f 5/6/6 1/12/6 8/11/6`;
 						const selectedItemIndex = Object.assign({}, this.state.selectedItemIndex);
 						const sideTabId = SideTabId.ChartType;
 						resetSelectedItemIndex(selectedItemIndex);
+						const resetSnapshots = optionsOrPrefs === null || optionsOrPrefs === void 0 ? void 0 : optionsOrPrefs.resetSnapshots;
 						const newState = Object.assign({
 							camera: void 0,
 							columns: {},
 							dataFile,
 							dataContent,
-							snapshots: dataContent.snapshots || this.state.snapshots,
+							snapshots: dataContent.snapshots || (resetSnapshots ? [] : this.state.snapshots),
+							selectedSnapshotIndex: resetSnapshots || dataContent.snapshots ? -1 : this.state.selectedSnapshotIndex,
 							autoCompleteDistinctValues: {},
 							filteredData: null,
 							tooltipExclusions: optionsOrPrefs && optionsOrPrefs.tooltipExclusions || [],
@@ -54934,7 +54972,8 @@ f 5/6/6 1/12/6 8/11/6`;
 	var Checkbox = styled(CheckboxBase, getStyles$16, void 0, { scope: "Checkbox" });
 	//#endregion
 	//#region ../../node_modules/@fluentui/react/lib/components/ComboBox/ComboBox.styles.js
-	var _a$2, _b$2;
+	var _a$2;
+	var _b$2;
 	var ComboBoxHeight = 32;
 	var ComboBoxLineHeight = 30;
 	var ComboBoxCaretDownWidth = 32;
@@ -59134,7 +59173,11 @@ f 5/6/6 1/12/6 8/11/6`;
 	}(react.Component);
 	//#endregion
 	//#region ../../node_modules/@fluentui/react/lib/components/Panel/Panel.styles.js
-	var _a$1, _b$1, _c$1, _d$1, _e$1;
+	var _a$1;
+	var _b$1;
+	var _c$1;
+	var _d$1;
+	var _e$1;
 	var GlobalClassNames$3 = {
 		root: "ms-Panel",
 		main: "ms-Panel-main",
@@ -60130,7 +60173,11 @@ f 5/6/6 1/12/6 8/11/6`;
 	}(react.Component);
 	//#endregion
 	//#region ../../node_modules/@fluentui/react/lib/components/Dropdown/Dropdown.styles.js
-	var _a, _b, _c, _d, _e;
+	var _a;
+	var _b;
+	var _c;
+	var _d;
+	var _e;
 	var GlobalClassNames$2 = {
 		root: "ms-Dropdown-container",
 		label: "ms-Dropdown-label",
@@ -62936,7 +62983,7 @@ f 5/6/6 1/12/6 8/11/6`;
 	var falsy = accessor(() => false, [], "false");
 	/** Utilities common to vega-interpreter and vega-expression for evaluating expresions */
 	/** JSON authors are not allowed to set these properties, as these are built-in to the JS Object Prototype and should not be overridden. */
-	var DisallowedObjectProperties = new Set([...Object.getOwnPropertyNames(Object.prototype).filter((name) => typeof Object.prototype[name] === "function"), "__proto__"]);
+	var DisallowedObjectProperties = /* @__PURE__ */ new Set([...Object.getOwnPropertyNames(Object.prototype).filter((name) => typeof Object.prototype[name] === "function"), "__proto__"]);
 	function log$1$1(method, level, input) {
 		const args = [level].concat([].slice.call(input));
 		console[method].apply(console, args);
@@ -63438,7 +63485,11 @@ f 5/6/6 1/12/6 8/11/6`;
 	}
 	//#endregion
 	//#region ../../node_modules/d3-dsv/src/dsv.js
-	var EOL = {}, EOF = {}, QUOTE = 34, NEWLINE = 10, RETURN = 13;
+	var EOL = {};
+	var EOF = {};
+	var QUOTE = 34;
+	var NEWLINE = 10;
+	var RETURN = 13;
 	function objectConverter(columns) {
 		return new Function("d", "return {" + columns.map(function(name, i) {
 			return JSON.stringify(name) + ": d[" + i + "] || \"\"";
@@ -64012,7 +64063,13 @@ f 5/6/6 1/12/6 8/11/6`;
 	function utcSequence(unit, start, stop, step) {
 		return sequence$1(utcInterval(unit), start, stop, step);
 	}
-	var durationSecond = 1e3, durationMinute = durationSecond * 60, durationHour = durationMinute * 60, durationDay = durationHour * 24, durationWeek = durationDay * 7, durationMonth = durationDay * 30, durationYear = durationDay * 365;
+	var durationSecond = 1e3;
+	var durationMinute = durationSecond * 60;
+	var durationHour = durationMinute * 60;
+	var durationDay = durationHour * 24;
+	var durationWeek = durationDay * 7;
+	var durationMonth = durationDay * 30;
+	var durationYear = durationDay * 365;
 	var Milli = [
 		YEAR,
 		MONTH,
@@ -64021,7 +64078,14 @@ f 5/6/6 1/12/6 8/11/6`;
 		MINUTES,
 		SECONDS,
 		MILLISECONDS
-	], Seconds = Milli.slice(0, -1), Minutes = Seconds.slice(0, -1), Hours = Minutes.slice(0, -1), Day = Hours.slice(0, -1), Week = [YEAR, WEEK], Month = [YEAR, MONTH], Year = [YEAR];
+	];
+	var Seconds = Milli.slice(0, -1);
+	var Minutes = Seconds.slice(0, -1);
+	var Hours = Minutes.slice(0, -1);
+	var Day = Hours.slice(0, -1);
+	var Week = [YEAR, WEEK];
+	var Month = [YEAR, MONTH];
+	var Year = [YEAR];
 	var intervals = [
 		[
 			Seconds,
@@ -64788,8 +64852,10 @@ f 5/6/6 1/12/6 8/11/6`;
 		}
 	};
 	var OP_ID = 0;
-	var PULSE = "pulse", NO_PARAMS = new Parameters();
-	var SKIP$1$1 = 1, MODIFIED = 2;
+	var PULSE = "pulse";
+	var NO_PARAMS = new Parameters();
+	var SKIP$1$1 = 1;
+	var MODIFIED = 2;
 	/**
 	* An Operator is a processing node in a dataflow graph.
 	* Each operator stores a value and an optional value update function.
@@ -65343,7 +65409,16 @@ f 5/6/6 1/12/6 8/11/6`;
 	* Sentinel value indicating pulse propagation should stop.
 	*/
 	var StopPropagation = {};
-	var ADD = 1, REM = 2, MOD$1 = 4, ADD_REM = 3, ADD_MOD = 5, ALL = 7, REFLOW = 8, SOURCE = 16, NO_SOURCE = 32, NO_FIELDS = 64;
+	var ADD = 1;
+	var REM = 2;
+	var MOD$1 = 4;
+	var ADD_REM = 3;
+	var ADD_MOD = 5;
+	var ALL = 7;
+	var REFLOW = 8;
+	var SOURCE = 16;
+	var NO_SOURCE = 32;
+	var NO_FIELDS = 64;
 	/**
 	* A Pulse enables inter-operator communication during a run of the
 	* dataflow graph. In addition to the current timestamp, a pulse may also
@@ -66991,7 +67066,8 @@ f 5/6/6 1/12/6 8/11/6`;
 		}
 		return coef;
 	}
-	var maxiters = 2, epsilon$6 = 1e-12;
+	var maxiters = 2;
+	var epsilon$6 = 1e-12;
 	function loess(data, x, y, bandwidth) {
 		const [xv, yv, ux, uy] = points(data, x, y, true), n = xv.length, bw = Math.max(2, ~~(bandwidth * n)), yhat = new Float64Array(n), residuals = new Float64Array(n), robustWeights = new Float64Array(n).fill(1);
 		for (let iter = -1; ++iter <= maxiters;) {
@@ -68103,7 +68179,9 @@ f 5/6/6 1/12/6 8/11/6`;
 		lognormal,
 		uniform
 	};
-	var DISTRIBUTIONS = "distributions", FUNCTION = "function", FIELD = "field";
+	var DISTRIBUTIONS = "distributions";
+	var FUNCTION = "function";
+	var FIELD = "field";
 	/**
 	* Parse a parameter object for a probability distribution.
 	* @param {object} def - The distribution parameter object.
@@ -70298,7 +70376,10 @@ f 5/6/6 1/12/6 8/11/6`;
 	}
 	//#endregion
 	//#region ../../node_modules/d3-path/src/path.js
-	var pi$2 = Math.PI, tau$3 = 2 * pi$2, epsilon$4 = 1e-6, tauEpsilon = tau$3 - epsilon$4;
+	var pi$2 = Math.PI;
+	var tau$3 = 2 * pi$2;
+	var epsilon$4 = 1e-6;
+	var tauEpsilon = tau$3 - epsilon$4;
 	function append$1(strings) {
 		this._ += strings[0];
 		for (let i = 1, n = strings.length; i < n; ++i) this._ += arguments[i] + strings[i];
@@ -72868,8 +72949,33 @@ f 5/6/6 1/12/6 8/11/6`;
 	function value$1(a, b) {
 		return a != null ? a : b;
 	}
-	var x$2 = (item) => item.x || 0, y$2 = (item) => item.y || 0, w = (item) => item.width || 0, h = (item) => item.height || 0, xw = (item) => (item.x || 0) + (item.width || 0), yh = (item) => (item.y || 0) + (item.height || 0), sa = (item) => item.startAngle || 0, ea$1 = (item) => item.endAngle || 0, pa = (item) => item.padAngle || 0, ir = (item) => item.innerRadius || 0, or = (item) => item.outerRadius || 0, cr = (item) => item.cornerRadius || 0, tl = (item) => value$1(item.cornerRadiusTopLeft, item.cornerRadius) || 0, tr = (item) => value$1(item.cornerRadiusTopRight, item.cornerRadius) || 0, br = (item) => value$1(item.cornerRadiusBottomRight, item.cornerRadius) || 0, bl = (item) => value$1(item.cornerRadiusBottomLeft, item.cornerRadius) || 0, sz = (item) => value$1(item.size, 64), ts = (item) => item.size || 1, def = (item) => !(item.defined === false), type = (item) => symbols(item.shape || "circle");
-	var arcShape = arc_default().startAngle(sa).endAngle(ea$1).padAngle(pa).innerRadius(ir).outerRadius(or).cornerRadius(cr), areavShape = area_default$1().x(x$2).y1(y$2).y0(yh).defined(def), areahShape = area_default$1().y(y$2).x1(x$2).x0(xw).defined(def), lineShape = line_default$1().x(x$2).y(y$2).defined(def), rectShape = vg_rect().x(x$2).y(y$2).width(w).height(h).cornerRadius(tl, tr, br, bl), symbolShape = Symbol$1().type(type).size(sz), trailShape = vg_trail().x(x$2).y(y$2).defined(def).size(ts);
+	var x$2 = (item) => item.x || 0;
+	var y$2 = (item) => item.y || 0;
+	var w = (item) => item.width || 0;
+	var h = (item) => item.height || 0;
+	var xw = (item) => (item.x || 0) + (item.width || 0);
+	var yh = (item) => (item.y || 0) + (item.height || 0);
+	var sa = (item) => item.startAngle || 0;
+	var ea$1 = (item) => item.endAngle || 0;
+	var pa = (item) => item.padAngle || 0;
+	var ir = (item) => item.innerRadius || 0;
+	var or = (item) => item.outerRadius || 0;
+	var cr = (item) => item.cornerRadius || 0;
+	var tl = (item) => value$1(item.cornerRadiusTopLeft, item.cornerRadius) || 0;
+	var tr = (item) => value$1(item.cornerRadiusTopRight, item.cornerRadius) || 0;
+	var br = (item) => value$1(item.cornerRadiusBottomRight, item.cornerRadius) || 0;
+	var bl = (item) => value$1(item.cornerRadiusBottomLeft, item.cornerRadius) || 0;
+	var sz = (item) => value$1(item.size, 64);
+	var ts = (item) => item.size || 1;
+	var def = (item) => !(item.defined === false);
+	var type = (item) => symbols(item.shape || "circle");
+	var arcShape = arc_default().startAngle(sa).endAngle(ea$1).padAngle(pa).innerRadius(ir).outerRadius(or).cornerRadius(cr);
+	var areavShape = area_default$1().x(x$2).y1(y$2).y0(yh).defined(def);
+	var areahShape = area_default$1().y(y$2).x1(x$2).x0(xw).defined(def);
+	var lineShape = line_default$1().x(x$2).y(y$2).defined(def);
+	var rectShape = vg_rect().x(x$2).y(y$2).width(w).height(h).cornerRadius(tl, tr, br, bl);
+	var symbolShape = Symbol$1().type(type).size(sz);
+	var trailShape = vg_trail().x(x$2).y(y$2).defined(def).size(ts);
 	function hasCornerRadius(item) {
 		return item.cornerRadius || item.cornerRadiusTopLeft || item.cornerRadiusTopRight || item.cornerRadiusBottomRight || item.cornerRadiusBottomLeft;
 	}
@@ -73114,7 +73220,14 @@ f 5/6/6 1/12/6 8/11/6`;
 		return item.strokeJoin && item.strokeJoin !== "miter" ? 0 : strokeWidth;
 	}
 	var circleThreshold = Tau - 1e-8;
-	var bounds, lx, ly, rot, ma, mb, mc, md;
+	var bounds;
+	var lx;
+	var ly;
+	var rot;
+	var ma;
+	var mb;
+	var mc;
+	var md;
 	var add$1 = (x, y) => bounds.add(x, y);
 	var addL = (x, y) => add$1(lx = x, ly = y);
 	var addX = (x) => add$1(x, bounds.y1);
@@ -75066,7 +75179,9 @@ f 5/6/6 1/12/6 8/11/6`;
 		"fill": "none",
 		"stroke-miterlimit": 10
 	};
-	var RootIndex = 0, xmlns = "http://www.w3.org/2000/xmlns/", svgns = metadata.xmlns;
+	var RootIndex = 0;
+	var xmlns = "http://www.w3.org/2000/xmlns/";
+	var svgns = metadata.xmlns;
 	var SVGRenderer = class extends Renderer {
 		constructor(loader) {
 			super(loader);
@@ -75453,7 +75568,8 @@ f 5/6/6 1/12/6 8/11/6`;
 	function siblingCheck(node, sibling) {
 		return node.parentNode && node.parentNode.childNodes.length > 1 && node.previousSibling != sibling;
 	}
-	var element$1 = null, values = null;
+	var element$1 = null;
+	var values = null;
 	var mark_extras = {
 		group(mdef, el, item) {
 			const fg = element$1 = el.childNodes[2];
@@ -77519,7 +77635,10 @@ f 5/6/6 1/12/6 8/11/6`;
 		this.modified(mod);
 		return pulse;
 	} });
-	var Zero = "zero", Center$1 = "center", Normalize = "normalize", DefOutput = ["y0", "y1"];
+	var Zero = "zero";
+	var Center$1 = "center";
+	var Normalize = "normalize";
+	var DefOutput = ["y0", "y1"];
 	/**
 	* Stack layout for visualization elements.
 	* @constructor
@@ -77723,7 +77842,12 @@ f 5/6/6 1/12/6 8/11/6`;
 	//#endregion
 	//#region ../../node_modules/d3-geo/src/area.js
 	var areaRingSum$1 = new Adder();
-	var areaSum$1 = new Adder(), lambda00$2, phi00$2, lambda0$1, cosPhi0, sinPhi0;
+	var areaSum$1 = new Adder();
+	var lambda00$2;
+	var phi00$2;
+	var lambda0$1;
+	var cosPhi0;
+	var sinPhi0;
 	var areaStream$1 = {
 		point: noop$2,
 		lineStart: noop$2,
@@ -77805,7 +77929,17 @@ f 5/6/6 1/12/6 8/11/6`;
 	}
 	//#endregion
 	//#region ../../node_modules/d3-geo/src/bounds.js
-	var lambda0, phi0, lambda1, phi1, lambda2, lambda00$1, phi00$1, p0, deltaSum, ranges, range$2;
+	var lambda0;
+	var phi0;
+	var lambda1;
+	var phi1;
+	var lambda2;
+	var lambda00$1;
+	var phi00$1;
+	var p0;
+	var deltaSum;
+	var ranges;
+	var range$2;
 	var boundsStream$1 = {
 		point: boundsPoint$1,
 		lineStart: boundsLineStart,
@@ -77931,7 +78065,22 @@ f 5/6/6 1/12/6 8/11/6`;
 	}
 	//#endregion
 	//#region ../../node_modules/d3-geo/src/centroid.js
-	var W0, W1, X0$1, Y0$1, Z0$1, X1$1, Y1$1, Z1$1, X2$1, Y2$1, Z2$1, lambda00, phi00, x0$4, y0$4, z0;
+	var W0;
+	var W1;
+	var X0$1;
+	var Y0$1;
+	var Z0$1;
+	var X1$1;
+	var Y1$1;
+	var Z1$1;
+	var X2$1;
+	var Y2$1;
+	var Z2$1;
+	var lambda00;
+	var phi00;
+	var x0$4;
+	var y0$4;
+	var z0;
 	var centroidStream$1 = {
 		sphere: noop$2,
 		point: centroidPoint$1,
@@ -78559,7 +78708,8 @@ f 5/6/6 1/12/6 8/11/6`;
 	}
 	//#endregion
 	//#region ../../node_modules/d3-geo/src/clip/rectangle.js
-	var clipMax = 1e9, clipMin = -clipMax;
+	var clipMax = 1e9;
+	var clipMin = -clipMax;
 	function clipRectangle(x0, y0, x1, y1) {
 		function visible(x, y) {
 			return x0 <= x && x <= x1 && y0 <= y && y <= y1;
@@ -78765,7 +78915,12 @@ f 5/6/6 1/12/6 8/11/6`;
 	var identity_default$1 = (x) => x;
 	//#endregion
 	//#region ../../node_modules/d3-geo/src/path/area.js
-	var areaSum = new Adder(), areaRingSum = new Adder(), x00$2, y00$2, x0$3, y0$3;
+	var areaSum = new Adder();
+	var areaRingSum = new Adder();
+	var x00$2;
+	var y00$2;
+	var x0$3;
+	var y0$3;
 	var areaStream = {
 		point: noop$2,
 		lineStart: noop$2,
@@ -78801,7 +78956,10 @@ f 5/6/6 1/12/6 8/11/6`;
 	}
 	//#endregion
 	//#region ../../node_modules/d3-geo/src/path/bounds.js
-	var x0$2 = Infinity, y0$2 = x0$2, x1 = -x0$2, y1 = x1;
+	var x0$2 = Infinity;
+	var y0$2 = x0$2;
+	var x1 = -x0$2;
+	var y1 = x1;
 	var boundsStream = {
 		point: boundsPoint,
 		lineStart: noop$2,
@@ -78822,7 +78980,19 @@ f 5/6/6 1/12/6 8/11/6`;
 	}
 	//#endregion
 	//#region ../../node_modules/d3-geo/src/path/centroid.js
-	var X0 = 0, Y0 = 0, Z0 = 0, X1 = 0, Y1 = 0, Z1 = 0, X2 = 0, Y2 = 0, Z2 = 0, x00$1, y00$1, x0$1, y0$1;
+	var X0 = 0;
+	var Y0 = 0;
+	var Z0 = 0;
+	var X1 = 0;
+	var Y1 = 0;
+	var Z1 = 0;
+	var X2 = 0;
+	var Y2 = 0;
+	var Z2 = 0;
+	var x00$1;
+	var y00$1;
+	var x0$1;
+	var y0$1;
 	var centroidStream = {
 		point: centroidPoint,
 		lineStart: centroidLineStart,
@@ -78927,7 +79097,12 @@ f 5/6/6 1/12/6 8/11/6`;
 	};
 	//#endregion
 	//#region ../../node_modules/d3-geo/src/path/measure.js
-	var lengthSum = new Adder(), lengthRing, x00, y00, x0, y0;
+	var lengthSum = new Adder();
+	var lengthRing;
+	var x00;
+	var y00;
+	var x0;
+	var y0;
 	var lengthStream = {
 		point: noop$2,
 		lineStart: function() {
@@ -78960,7 +79135,10 @@ f 5/6/6 1/12/6 8/11/6`;
 	}
 	//#endregion
 	//#region ../../node_modules/d3-geo/src/path/string.js
-	var cacheDigits, cacheAppend, cacheRadius, cacheCircle;
+	var cacheDigits;
+	var cacheAppend;
+	var cacheRadius;
+	var cacheCircle;
 	var PathString = class {
 		constructor(digits) {
 			this._append = digits == null ? append : appendRound(digits);
@@ -79157,7 +79335,8 @@ f 5/6/6 1/12/6 8/11/6`;
 	}
 	//#endregion
 	//#region ../../node_modules/d3-geo/src/projection/resample.js
-	var maxDepth = 16, cosMinDistance = cos$1(30 * radians$1);
+	var maxDepth = 16;
+	var cosMinDistance = cos$1(30 * radians$1);
 	function resample_default(project, delta2) {
 		return +delta2 ? resample(project, delta2) : resampleNone(project);
 	}
@@ -79606,7 +79785,12 @@ f 5/6/6 1/12/6 8/11/6`;
 	}
 	//#endregion
 	//#region ../../node_modules/d3-geo/src/projection/equalEarth.js
-	var A1 = 1.340264, A2 = -.081106, A3 = 893e-6, A4 = .003796, M = sqrt$1(3) / 2, iterations = 12;
+	var A1 = 1.340264;
+	var A2 = -.081106;
+	var A3 = 893e-6;
+	var A4 = .003796;
+	var M = sqrt$1(3) / 2;
+	var iterations = 12;
 	function equalEarthRaw(lambda, phi) {
 		var l = asin$1(M * sin$1(phi)), l2 = l * l, l6 = l2 * l2 * l2;
 		return [lambda * cos$1(l) / (M * (A1 + 3 * A2 * l2 + l6 * (7 * A3 + 9 * A4 * l2))), l * (A1 + A2 * l2 + l6 * (A3 + A4 * l2))];
@@ -81539,7 +81723,17 @@ f 5/6/6 1/12/6 8/11/6`;
 	}
 	//#endregion
 	//#region ../../node_modules/d3-timer/src/timer.js
-	var frame = 0, timeout = 0, interval = 0, pokeDelay = 1e3, taskHead, taskTail, clockLast = 0, clockNow = 0, clockSkew = 0, clock = typeof performance === "object" && performance.now ? performance : Date, setFrame = typeof window === "object" && window.requestAnimationFrame ? window.requestAnimationFrame.bind(window) : function(f) {
+	var frame = 0;
+	var timeout = 0;
+	var interval = 0;
+	var pokeDelay = 1e3;
+	var taskHead;
+	var taskTail;
+	var clockLast = 0;
+	var clockNow = 0;
+	var clockSkew = 0;
+	var clock = typeof performance === "object" && performance.now ? performance : Date;
+	var setFrame = typeof window === "object" && window.requestAnimationFrame ? window.requestAnimationFrame.bind(window) : function(f) {
 		setTimeout(f, 17);
 	};
 	function now() {
@@ -81660,7 +81854,8 @@ f 5/6/6 1/12/6 8/11/6`;
 	function y(d) {
 		return d.y;
 	}
-	var initialRadius = 10, initialAngle = Math.PI * (3 - Math.sqrt(5));
+	var initialRadius = 10;
+	var initialAngle = Math.PI * (3 - Math.sqrt(5));
 	function simulation_default(nodes) {
 		var simulation, alpha = 1, alphaMin = .001, alphaDecay = 1 - Math.pow(alphaMin, 1 / 300), alphaTarget = 0, velocityDecay = .6, forces = /* @__PURE__ */ new Map(), stepper = timer$1(step), event = dispatch("tick", "end"), random = lcg_default$1();
 		if (nodes == null) nodes = [];
@@ -81898,13 +82093,16 @@ f 5/6/6 1/12/6 8/11/6`;
 		x: x_default,
 		y: y_default
 	};
-	var Forces = "forces", ForceParams = [
+	var Forces = "forces";
+	var ForceParams = [
 		"alpha",
 		"alphaMin",
 		"alphaTarget",
 		"velocityDecay",
 		"forces"
-	], ForceConfig = ["static", "iterations"], ForceOutput = [
+	];
+	var ForceConfig = ["static", "iterations"];
+	var ForceOutput = [
 		"x",
 		"y",
 		"vx",
@@ -82708,7 +82906,9 @@ f 5/6/6 1/12/6 8/11/6`;
 	}
 	//#endregion
 	//#region ../../node_modules/d3-hierarchy/src/stratify.js
-	var preroot = { depth: -1 }, ambiguous = {}, imputed = {};
+	var preroot = { depth: -1 };
+	var ambiguous = {};
+	var imputed = {};
 	function defaultId(d) {
 		return d.id;
 	}
@@ -83744,7 +83944,11 @@ f 5/6/6 1/12/6 8/11/6`;
 		};
 		return item;
 	}
-	var DIV = 5, MOD = 31, SIZE = 32, RIGHT0 = new Uint32Array(33), RIGHT1 = new Uint32Array(33);
+	var DIV = 5;
+	var MOD = 31;
+	var SIZE = 32;
+	var RIGHT0 = /* @__PURE__ */ new Uint32Array(33);
+	var RIGHT1 = /* @__PURE__ */ new Uint32Array(33);
 	RIGHT1[0] = 0;
 	RIGHT0[0] = ~RIGHT1[0];
 	for (let i = 1; i <= SIZE; ++i) {
@@ -84024,7 +84228,8 @@ f 5/6/6 1/12/6 8/11/6`;
 		"right",
 		"center",
 		"left"
-	], Baselines = [
+	];
+	var Baselines = [
 		"bottom",
 		"middle",
 		"top"
@@ -84844,7 +85049,7 @@ f 5/6/6 1/12/6 8/11/6`;
 	//#endregion
 	//#region ../../node_modules/delaunator/index.js
 	var EPSILON = Math.pow(2, -52);
-	var EDGE_STACK = new Uint32Array(512);
+	var EDGE_STACK = /* @__PURE__ */ new Uint32Array(512);
 	var Delaunator = class Delaunator {
 		static from(points, getX = defaultGetX, getY = defaultGetY) {
 			const n = points.length;
@@ -84935,8 +85140,8 @@ f 5/6/6 1/12/6 8/11/6`;
 					}
 				}
 				this.hull = hull.subarray(0, j);
-				this.triangles = new Uint32Array(0);
-				this.halfedges = new Uint32Array(0);
+				this.triangles = /* @__PURE__ */ new Uint32Array(0);
+				this.halfedges = /* @__PURE__ */ new Uint32Array(0);
 				return;
 			}
 			if (orient2d(i0x, i0y, i1x, i1y, i2x, i2y) < 0) {
@@ -85600,7 +85805,8 @@ f 5/6/6 1/12/6 8/11/6`;
 	};
 	//#endregion
 	//#region ../../node_modules/d3-delaunay/src/delaunay.js
-	var tau = 2 * Math.PI, pow = Math.pow;
+	var tau = 2 * Math.PI;
+	var pow = Math.pow;
 	function pointX(p) {
 		return p[0];
 	}
@@ -85662,8 +85868,8 @@ f 5/6/6 1/12/6 8/11/6`;
 			}
 			for (let i = 0, n = hull.length; i < n; ++i) hullIndex[hull[i]] = i;
 			if (hull.length <= 2 && hull.length > 0) {
-				this.triangles = new Int32Array(3).fill(-1);
-				this.halfedges = new Int32Array(3).fill(-1);
+				this.triangles = (/* @__PURE__ */ new Int32Array(3)).fill(-1);
+				this.halfedges = (/* @__PURE__ */ new Int32Array(3)).fill(-1);
 				this.triangles[0] = hull[0];
 				inedges[hull[0]] = 1;
 				if (hull.length === 2) {
@@ -85898,7 +86104,9 @@ f 5/6/6 1/12/6 8/11/6`;
 	//#endregion
 	//#region ../../node_modules/vega-wordcloud/build/vega-wordcloud.js
 	var vega_wordcloud_exports = /* @__PURE__ */ __exportAll({ wordcloud: () => Wordcloud });
-	var cloudRadians = Math.PI / 180, cw = 64, ch = 2048;
+	var cloudRadians = Math.PI / 180;
+	var cw = 64;
+	var ch = 2048;
 	function cloud() {
 		var size = [256, 256], text, font, fontSize, fontStyle, fontWeight, rotate, padding, spiral = archimedeanSpiral, words = [], random = Math.random, cloud = {};
 		cloud.layout = function() {
@@ -86800,8 +87008,20 @@ f 5/6/6 1/12/6 8/11/6`;
 			default: return [];
 		}
 	}
-	var TokenName, source, index, length, lookahead;
-	var TokenBooleanLiteral = 1, TokenEOF = 2, TokenIdentifier = 3, TokenKeyword = 4, TokenNullLiteral = 5, TokenNumericLiteral = 6, TokenPunctuator = 7, TokenStringLiteral = 8, TokenRegularExpression = 9;
+	var TokenName;
+	var source;
+	var index;
+	var length;
+	var lookahead;
+	var TokenBooleanLiteral = 1;
+	var TokenEOF = 2;
+	var TokenIdentifier = 3;
+	var TokenKeyword = 4;
+	var TokenNullLiteral = 5;
+	var TokenNumericLiteral = 6;
+	var TokenPunctuator = 7;
+	var TokenStringLiteral = 8;
+	var TokenRegularExpression = 9;
 	TokenName = {};
 	TokenName[TokenBooleanLiteral] = "Boolean";
 	TokenName[TokenEOF] = "<end>";
@@ -86812,10 +87032,31 @@ f 5/6/6 1/12/6 8/11/6`;
 	TokenName[TokenPunctuator] = "Punctuator";
 	TokenName[TokenStringLiteral] = "String";
 	TokenName[TokenRegularExpression] = "RegularExpression";
-	var SyntaxArrayExpression = "ArrayExpression", SyntaxBinaryExpression = "BinaryExpression", SyntaxCallExpression = "CallExpression", SyntaxConditionalExpression = "ConditionalExpression", SyntaxIdentifier = "Identifier", SyntaxLiteral = "Literal", SyntaxLogicalExpression = "LogicalExpression", SyntaxMemberExpression = "MemberExpression", SyntaxObjectExpression = "ObjectExpression", SyntaxProperty = "Property", SyntaxUnaryExpression = "UnaryExpression";
-	var MessageUnexpectedToken = "Unexpected token %0", MessageUnexpectedNumber = "Unexpected number", MessageUnexpectedString = "Unexpected string", MessageUnexpectedIdentifier = "Unexpected identifier", MessageUnexpectedReserved = "Unexpected reserved word", MessageUnexpectedEOS = "Unexpected end of input", MessageInvalidRegExp = "Invalid regular expression", MessageUnterminatedRegExp = "Invalid regular expression: missing /", MessageStrictOctalLiteral = "Octal literals are not allowed in strict mode.", MessageStrictDuplicateProperty = "Duplicate data property in object literal not allowed in strict mode";
-	var ILLEGAL$1 = "ILLEGAL", DISABLED = "Disabled.";
-	var RegexNonAsciiIdentifierStart = /* @__PURE__ */ new RegExp("[\\xAA\\xB5\\xBA\\xC0-\\xD6\\xD8-\\xF6\\xF8-\\u02C1\\u02C6-\\u02D1\\u02E0-\\u02E4\\u02EC\\u02EE\\u0370-\\u0374\\u0376\\u0377\\u037A-\\u037D\\u037F\\u0386\\u0388-\\u038A\\u038C\\u038E-\\u03A1\\u03A3-\\u03F5\\u03F7-\\u0481\\u048A-\\u052F\\u0531-\\u0556\\u0559\\u0561-\\u0587\\u05D0-\\u05EA\\u05F0-\\u05F2\\u0620-\\u064A\\u066E\\u066F\\u0671-\\u06D3\\u06D5\\u06E5\\u06E6\\u06EE\\u06EF\\u06FA-\\u06FC\\u06FF\\u0710\\u0712-\\u072F\\u074D-\\u07A5\\u07B1\\u07CA-\\u07EA\\u07F4\\u07F5\\u07FA\\u0800-\\u0815\\u081A\\u0824\\u0828\\u0840-\\u0858\\u08A0-\\u08B2\\u0904-\\u0939\\u093D\\u0950\\u0958-\\u0961\\u0971-\\u0980\\u0985-\\u098C\\u098F\\u0990\\u0993-\\u09A8\\u09AA-\\u09B0\\u09B2\\u09B6-\\u09B9\\u09BD\\u09CE\\u09DC\\u09DD\\u09DF-\\u09E1\\u09F0\\u09F1\\u0A05-\\u0A0A\\u0A0F\\u0A10\\u0A13-\\u0A28\\u0A2A-\\u0A30\\u0A32\\u0A33\\u0A35\\u0A36\\u0A38\\u0A39\\u0A59-\\u0A5C\\u0A5E\\u0A72-\\u0A74\\u0A85-\\u0A8D\\u0A8F-\\u0A91\\u0A93-\\u0AA8\\u0AAA-\\u0AB0\\u0AB2\\u0AB3\\u0AB5-\\u0AB9\\u0ABD\\u0AD0\\u0AE0\\u0AE1\\u0B05-\\u0B0C\\u0B0F\\u0B10\\u0B13-\\u0B28\\u0B2A-\\u0B30\\u0B32\\u0B33\\u0B35-\\u0B39\\u0B3D\\u0B5C\\u0B5D\\u0B5F-\\u0B61\\u0B71\\u0B83\\u0B85-\\u0B8A\\u0B8E-\\u0B90\\u0B92-\\u0B95\\u0B99\\u0B9A\\u0B9C\\u0B9E\\u0B9F\\u0BA3\\u0BA4\\u0BA8-\\u0BAA\\u0BAE-\\u0BB9\\u0BD0\\u0C05-\\u0C0C\\u0C0E-\\u0C10\\u0C12-\\u0C28\\u0C2A-\\u0C39\\u0C3D\\u0C58\\u0C59\\u0C60\\u0C61\\u0C85-\\u0C8C\\u0C8E-\\u0C90\\u0C92-\\u0CA8\\u0CAA-\\u0CB3\\u0CB5-\\u0CB9\\u0CBD\\u0CDE\\u0CE0\\u0CE1\\u0CF1\\u0CF2\\u0D05-\\u0D0C\\u0D0E-\\u0D10\\u0D12-\\u0D3A\\u0D3D\\u0D4E\\u0D60\\u0D61\\u0D7A-\\u0D7F\\u0D85-\\u0D96\\u0D9A-\\u0DB1\\u0DB3-\\u0DBB\\u0DBD\\u0DC0-\\u0DC6\\u0E01-\\u0E30\\u0E32\\u0E33\\u0E40-\\u0E46\\u0E81\\u0E82\\u0E84\\u0E87\\u0E88\\u0E8A\\u0E8D\\u0E94-\\u0E97\\u0E99-\\u0E9F\\u0EA1-\\u0EA3\\u0EA5\\u0EA7\\u0EAA\\u0EAB\\u0EAD-\\u0EB0\\u0EB2\\u0EB3\\u0EBD\\u0EC0-\\u0EC4\\u0EC6\\u0EDC-\\u0EDF\\u0F00\\u0F40-\\u0F47\\u0F49-\\u0F6C\\u0F88-\\u0F8C\\u1000-\\u102A\\u103F\\u1050-\\u1055\\u105A-\\u105D\\u1061\\u1065\\u1066\\u106E-\\u1070\\u1075-\\u1081\\u108E\\u10A0-\\u10C5\\u10C7\\u10CD\\u10D0-\\u10FA\\u10FC-\\u1248\\u124A-\\u124D\\u1250-\\u1256\\u1258\\u125A-\\u125D\\u1260-\\u1288\\u128A-\\u128D\\u1290-\\u12B0\\u12B2-\\u12B5\\u12B8-\\u12BE\\u12C0\\u12C2-\\u12C5\\u12C8-\\u12D6\\u12D8-\\u1310\\u1312-\\u1315\\u1318-\\u135A\\u1380-\\u138F\\u13A0-\\u13F4\\u1401-\\u166C\\u166F-\\u167F\\u1681-\\u169A\\u16A0-\\u16EA\\u16EE-\\u16F8\\u1700-\\u170C\\u170E-\\u1711\\u1720-\\u1731\\u1740-\\u1751\\u1760-\\u176C\\u176E-\\u1770\\u1780-\\u17B3\\u17D7\\u17DC\\u1820-\\u1877\\u1880-\\u18A8\\u18AA\\u18B0-\\u18F5\\u1900-\\u191E\\u1950-\\u196D\\u1970-\\u1974\\u1980-\\u19AB\\u19C1-\\u19C7\\u1A00-\\u1A16\\u1A20-\\u1A54\\u1AA7\\u1B05-\\u1B33\\u1B45-\\u1B4B\\u1B83-\\u1BA0\\u1BAE\\u1BAF\\u1BBA-\\u1BE5\\u1C00-\\u1C23\\u1C4D-\\u1C4F\\u1C5A-\\u1C7D\\u1CE9-\\u1CEC\\u1CEE-\\u1CF1\\u1CF5\\u1CF6\\u1D00-\\u1DBF\\u1E00-\\u1F15\\u1F18-\\u1F1D\\u1F20-\\u1F45\\u1F48-\\u1F4D\\u1F50-\\u1F57\\u1F59\\u1F5B\\u1F5D\\u1F5F-\\u1F7D\\u1F80-\\u1FB4\\u1FB6-\\u1FBC\\u1FBE\\u1FC2-\\u1FC4\\u1FC6-\\u1FCC\\u1FD0-\\u1FD3\\u1FD6-\\u1FDB\\u1FE0-\\u1FEC\\u1FF2-\\u1FF4\\u1FF6-\\u1FFC\\u2071\\u207F\\u2090-\\u209C\\u2102\\u2107\\u210A-\\u2113\\u2115\\u2119-\\u211D\\u2124\\u2126\\u2128\\u212A-\\u212D\\u212F-\\u2139\\u213C-\\u213F\\u2145-\\u2149\\u214E\\u2160-\\u2188\\u2C00-\\u2C2E\\u2C30-\\u2C5E\\u2C60-\\u2CE4\\u2CEB-\\u2CEE\\u2CF2\\u2CF3\\u2D00-\\u2D25\\u2D27\\u2D2D\\u2D30-\\u2D67\\u2D6F\\u2D80-\\u2D96\\u2DA0-\\u2DA6\\u2DA8-\\u2DAE\\u2DB0-\\u2DB6\\u2DB8-\\u2DBE\\u2DC0-\\u2DC6\\u2DC8-\\u2DCE\\u2DD0-\\u2DD6\\u2DD8-\\u2DDE\\u2E2F\\u3005-\\u3007\\u3021-\\u3029\\u3031-\\u3035\\u3038-\\u303C\\u3041-\\u3096\\u309D-\\u309F\\u30A1-\\u30FA\\u30FC-\\u30FF\\u3105-\\u312D\\u3131-\\u318E\\u31A0-\\u31BA\\u31F0-\\u31FF\\u3400-\\u4DB5\\u4E00-\\u9FCC\\uA000-\\uA48C\\uA4D0-\\uA4FD\\uA500-\\uA60C\\uA610-\\uA61F\\uA62A\\uA62B\\uA640-\\uA66E\\uA67F-\\uA69D\\uA6A0-\\uA6EF\\uA717-\\uA71F\\uA722-\\uA788\\uA78B-\\uA78E\\uA790-\\uA7AD\\uA7B0\\uA7B1\\uA7F7-\\uA801\\uA803-\\uA805\\uA807-\\uA80A\\uA80C-\\uA822\\uA840-\\uA873\\uA882-\\uA8B3\\uA8F2-\\uA8F7\\uA8FB\\uA90A-\\uA925\\uA930-\\uA946\\uA960-\\uA97C\\uA984-\\uA9B2\\uA9CF\\uA9E0-\\uA9E4\\uA9E6-\\uA9EF\\uA9FA-\\uA9FE\\uAA00-\\uAA28\\uAA40-\\uAA42\\uAA44-\\uAA4B\\uAA60-\\uAA76\\uAA7A\\uAA7E-\\uAAAF\\uAAB1\\uAAB5\\uAAB6\\uAAB9-\\uAABD\\uAAC0\\uAAC2\\uAADB-\\uAADD\\uAAE0-\\uAAEA\\uAAF2-\\uAAF4\\uAB01-\\uAB06\\uAB09-\\uAB0E\\uAB11-\\uAB16\\uAB20-\\uAB26\\uAB28-\\uAB2E\\uAB30-\\uAB5A\\uAB5C-\\uAB5F\\uAB64\\uAB65\\uABC0-\\uABE2\\uAC00-\\uD7A3\\uD7B0-\\uD7C6\\uD7CB-\\uD7FB\\uF900-\\uFA6D\\uFA70-\\uFAD9\\uFB00-\\uFB06\\uFB13-\\uFB17\\uFB1D\\uFB1F-\\uFB28\\uFB2A-\\uFB36\\uFB38-\\uFB3C\\uFB3E\\uFB40\\uFB41\\uFB43\\uFB44\\uFB46-\\uFBB1\\uFBD3-\\uFD3D\\uFD50-\\uFD8F\\uFD92-\\uFDC7\\uFDF0-\\uFDFB\\uFE70-\\uFE74\\uFE76-\\uFEFC\\uFF21-\\uFF3A\\uFF41-\\uFF5A\\uFF66-\\uFFBE\\uFFC2-\\uFFC7\\uFFCA-\\uFFCF\\uFFD2-\\uFFD7\\uFFDA-\\uFFDC]"), RegexNonAsciiIdentifierPart = /* @__PURE__ */ new RegExp("[\\xAA\\xB5\\xBA\\xC0-\\xD6\\xD8-\\xF6\\xF8-\\u02C1\\u02C6-\\u02D1\\u02E0-\\u02E4\\u02EC\\u02EE\\u0300-\\u0374\\u0376\\u0377\\u037A-\\u037D\\u037F\\u0386\\u0388-\\u038A\\u038C\\u038E-\\u03A1\\u03A3-\\u03F5\\u03F7-\\u0481\\u0483-\\u0487\\u048A-\\u052F\\u0531-\\u0556\\u0559\\u0561-\\u0587\\u0591-\\u05BD\\u05BF\\u05C1\\u05C2\\u05C4\\u05C5\\u05C7\\u05D0-\\u05EA\\u05F0-\\u05F2\\u0610-\\u061A\\u0620-\\u0669\\u066E-\\u06D3\\u06D5-\\u06DC\\u06DF-\\u06E8\\u06EA-\\u06FC\\u06FF\\u0710-\\u074A\\u074D-\\u07B1\\u07C0-\\u07F5\\u07FA\\u0800-\\u082D\\u0840-\\u085B\\u08A0-\\u08B2\\u08E4-\\u0963\\u0966-\\u096F\\u0971-\\u0983\\u0985-\\u098C\\u098F\\u0990\\u0993-\\u09A8\\u09AA-\\u09B0\\u09B2\\u09B6-\\u09B9\\u09BC-\\u09C4\\u09C7\\u09C8\\u09CB-\\u09CE\\u09D7\\u09DC\\u09DD\\u09DF-\\u09E3\\u09E6-\\u09F1\\u0A01-\\u0A03\\u0A05-\\u0A0A\\u0A0F\\u0A10\\u0A13-\\u0A28\\u0A2A-\\u0A30\\u0A32\\u0A33\\u0A35\\u0A36\\u0A38\\u0A39\\u0A3C\\u0A3E-\\u0A42\\u0A47\\u0A48\\u0A4B-\\u0A4D\\u0A51\\u0A59-\\u0A5C\\u0A5E\\u0A66-\\u0A75\\u0A81-\\u0A83\\u0A85-\\u0A8D\\u0A8F-\\u0A91\\u0A93-\\u0AA8\\u0AAA-\\u0AB0\\u0AB2\\u0AB3\\u0AB5-\\u0AB9\\u0ABC-\\u0AC5\\u0AC7-\\u0AC9\\u0ACB-\\u0ACD\\u0AD0\\u0AE0-\\u0AE3\\u0AE6-\\u0AEF\\u0B01-\\u0B03\\u0B05-\\u0B0C\\u0B0F\\u0B10\\u0B13-\\u0B28\\u0B2A-\\u0B30\\u0B32\\u0B33\\u0B35-\\u0B39\\u0B3C-\\u0B44\\u0B47\\u0B48\\u0B4B-\\u0B4D\\u0B56\\u0B57\\u0B5C\\u0B5D\\u0B5F-\\u0B63\\u0B66-\\u0B6F\\u0B71\\u0B82\\u0B83\\u0B85-\\u0B8A\\u0B8E-\\u0B90\\u0B92-\\u0B95\\u0B99\\u0B9A\\u0B9C\\u0B9E\\u0B9F\\u0BA3\\u0BA4\\u0BA8-\\u0BAA\\u0BAE-\\u0BB9\\u0BBE-\\u0BC2\\u0BC6-\\u0BC8\\u0BCA-\\u0BCD\\u0BD0\\u0BD7\\u0BE6-\\u0BEF\\u0C00-\\u0C03\\u0C05-\\u0C0C\\u0C0E-\\u0C10\\u0C12-\\u0C28\\u0C2A-\\u0C39\\u0C3D-\\u0C44\\u0C46-\\u0C48\\u0C4A-\\u0C4D\\u0C55\\u0C56\\u0C58\\u0C59\\u0C60-\\u0C63\\u0C66-\\u0C6F\\u0C81-\\u0C83\\u0C85-\\u0C8C\\u0C8E-\\u0C90\\u0C92-\\u0CA8\\u0CAA-\\u0CB3\\u0CB5-\\u0CB9\\u0CBC-\\u0CC4\\u0CC6-\\u0CC8\\u0CCA-\\u0CCD\\u0CD5\\u0CD6\\u0CDE\\u0CE0-\\u0CE3\\u0CE6-\\u0CEF\\u0CF1\\u0CF2\\u0D01-\\u0D03\\u0D05-\\u0D0C\\u0D0E-\\u0D10\\u0D12-\\u0D3A\\u0D3D-\\u0D44\\u0D46-\\u0D48\\u0D4A-\\u0D4E\\u0D57\\u0D60-\\u0D63\\u0D66-\\u0D6F\\u0D7A-\\u0D7F\\u0D82\\u0D83\\u0D85-\\u0D96\\u0D9A-\\u0DB1\\u0DB3-\\u0DBB\\u0DBD\\u0DC0-\\u0DC6\\u0DCA\\u0DCF-\\u0DD4\\u0DD6\\u0DD8-\\u0DDF\\u0DE6-\\u0DEF\\u0DF2\\u0DF3\\u0E01-\\u0E3A\\u0E40-\\u0E4E\\u0E50-\\u0E59\\u0E81\\u0E82\\u0E84\\u0E87\\u0E88\\u0E8A\\u0E8D\\u0E94-\\u0E97\\u0E99-\\u0E9F\\u0EA1-\\u0EA3\\u0EA5\\u0EA7\\u0EAA\\u0EAB\\u0EAD-\\u0EB9\\u0EBB-\\u0EBD\\u0EC0-\\u0EC4\\u0EC6\\u0EC8-\\u0ECD\\u0ED0-\\u0ED9\\u0EDC-\\u0EDF\\u0F00\\u0F18\\u0F19\\u0F20-\\u0F29\\u0F35\\u0F37\\u0F39\\u0F3E-\\u0F47\\u0F49-\\u0F6C\\u0F71-\\u0F84\\u0F86-\\u0F97\\u0F99-\\u0FBC\\u0FC6\\u1000-\\u1049\\u1050-\\u109D\\u10A0-\\u10C5\\u10C7\\u10CD\\u10D0-\\u10FA\\u10FC-\\u1248\\u124A-\\u124D\\u1250-\\u1256\\u1258\\u125A-\\u125D\\u1260-\\u1288\\u128A-\\u128D\\u1290-\\u12B0\\u12B2-\\u12B5\\u12B8-\\u12BE\\u12C0\\u12C2-\\u12C5\\u12C8-\\u12D6\\u12D8-\\u1310\\u1312-\\u1315\\u1318-\\u135A\\u135D-\\u135F\\u1380-\\u138F\\u13A0-\\u13F4\\u1401-\\u166C\\u166F-\\u167F\\u1681-\\u169A\\u16A0-\\u16EA\\u16EE-\\u16F8\\u1700-\\u170C\\u170E-\\u1714\\u1720-\\u1734\\u1740-\\u1753\\u1760-\\u176C\\u176E-\\u1770\\u1772\\u1773\\u1780-\\u17D3\\u17D7\\u17DC\\u17DD\\u17E0-\\u17E9\\u180B-\\u180D\\u1810-\\u1819\\u1820-\\u1877\\u1880-\\u18AA\\u18B0-\\u18F5\\u1900-\\u191E\\u1920-\\u192B\\u1930-\\u193B\\u1946-\\u196D\\u1970-\\u1974\\u1980-\\u19AB\\u19B0-\\u19C9\\u19D0-\\u19D9\\u1A00-\\u1A1B\\u1A20-\\u1A5E\\u1A60-\\u1A7C\\u1A7F-\\u1A89\\u1A90-\\u1A99\\u1AA7\\u1AB0-\\u1ABD\\u1B00-\\u1B4B\\u1B50-\\u1B59\\u1B6B-\\u1B73\\u1B80-\\u1BF3\\u1C00-\\u1C37\\u1C40-\\u1C49\\u1C4D-\\u1C7D\\u1CD0-\\u1CD2\\u1CD4-\\u1CF6\\u1CF8\\u1CF9\\u1D00-\\u1DF5\\u1DFC-\\u1F15\\u1F18-\\u1F1D\\u1F20-\\u1F45\\u1F48-\\u1F4D\\u1F50-\\u1F57\\u1F59\\u1F5B\\u1F5D\\u1F5F-\\u1F7D\\u1F80-\\u1FB4\\u1FB6-\\u1FBC\\u1FBE\\u1FC2-\\u1FC4\\u1FC6-\\u1FCC\\u1FD0-\\u1FD3\\u1FD6-\\u1FDB\\u1FE0-\\u1FEC\\u1FF2-\\u1FF4\\u1FF6-\\u1FFC\\u200C\\u200D\\u203F\\u2040\\u2054\\u2071\\u207F\\u2090-\\u209C\\u20D0-\\u20DC\\u20E1\\u20E5-\\u20F0\\u2102\\u2107\\u210A-\\u2113\\u2115\\u2119-\\u211D\\u2124\\u2126\\u2128\\u212A-\\u212D\\u212F-\\u2139\\u213C-\\u213F\\u2145-\\u2149\\u214E\\u2160-\\u2188\\u2C00-\\u2C2E\\u2C30-\\u2C5E\\u2C60-\\u2CE4\\u2CEB-\\u2CF3\\u2D00-\\u2D25\\u2D27\\u2D2D\\u2D30-\\u2D67\\u2D6F\\u2D7F-\\u2D96\\u2DA0-\\u2DA6\\u2DA8-\\u2DAE\\u2DB0-\\u2DB6\\u2DB8-\\u2DBE\\u2DC0-\\u2DC6\\u2DC8-\\u2DCE\\u2DD0-\\u2DD6\\u2DD8-\\u2DDE\\u2DE0-\\u2DFF\\u2E2F\\u3005-\\u3007\\u3021-\\u302F\\u3031-\\u3035\\u3038-\\u303C\\u3041-\\u3096\\u3099\\u309A\\u309D-\\u309F\\u30A1-\\u30FA\\u30FC-\\u30FF\\u3105-\\u312D\\u3131-\\u318E\\u31A0-\\u31BA\\u31F0-\\u31FF\\u3400-\\u4DB5\\u4E00-\\u9FCC\\uA000-\\uA48C\\uA4D0-\\uA4FD\\uA500-\\uA60C\\uA610-\\uA62B\\uA640-\\uA66F\\uA674-\\uA67D\\uA67F-\\uA69D\\uA69F-\\uA6F1\\uA717-\\uA71F\\uA722-\\uA788\\uA78B-\\uA78E\\uA790-\\uA7AD\\uA7B0\\uA7B1\\uA7F7-\\uA827\\uA840-\\uA873\\uA880-\\uA8C4\\uA8D0-\\uA8D9\\uA8E0-\\uA8F7\\uA8FB\\uA900-\\uA92D\\uA930-\\uA953\\uA960-\\uA97C\\uA980-\\uA9C0\\uA9CF-\\uA9D9\\uA9E0-\\uA9FE\\uAA00-\\uAA36\\uAA40-\\uAA4D\\uAA50-\\uAA59\\uAA60-\\uAA76\\uAA7A-\\uAAC2\\uAADB-\\uAADD\\uAAE0-\\uAAEF\\uAAF2-\\uAAF6\\uAB01-\\uAB06\\uAB09-\\uAB0E\\uAB11-\\uAB16\\uAB20-\\uAB26\\uAB28-\\uAB2E\\uAB30-\\uAB5A\\uAB5C-\\uAB5F\\uAB64\\uAB65\\uABC0-\\uABEA\\uABEC\\uABED\\uABF0-\\uABF9\\uAC00-\\uD7A3\\uD7B0-\\uD7C6\\uD7CB-\\uD7FB\\uF900-\\uFA6D\\uFA70-\\uFAD9\\uFB00-\\uFB06\\uFB13-\\uFB17\\uFB1D-\\uFB28\\uFB2A-\\uFB36\\uFB38-\\uFB3C\\uFB3E\\uFB40\\uFB41\\uFB43\\uFB44\\uFB46-\\uFBB1\\uFBD3-\\uFD3D\\uFD50-\\uFD8F\\uFD92-\\uFDC7\\uFDF0-\\uFDFB\\uFE00-\\uFE0F\\uFE20-\\uFE2D\\uFE33\\uFE34\\uFE4D-\\uFE4F\\uFE70-\\uFE74\\uFE76-\\uFEFC\\uFF10-\\uFF19\\uFF21-\\uFF3A\\uFF3F\\uFF41-\\uFF5A\\uFF66-\\uFFBE\\uFFC2-\\uFFC7\\uFFCA-\\uFFCF\\uFFD2-\\uFFD7\\uFFDA-\\uFFDC]");
+	var SyntaxArrayExpression = "ArrayExpression";
+	var SyntaxBinaryExpression = "BinaryExpression";
+	var SyntaxCallExpression = "CallExpression";
+	var SyntaxConditionalExpression = "ConditionalExpression";
+	var SyntaxIdentifier = "Identifier";
+	var SyntaxLiteral = "Literal";
+	var SyntaxLogicalExpression = "LogicalExpression";
+	var SyntaxMemberExpression = "MemberExpression";
+	var SyntaxObjectExpression = "ObjectExpression";
+	var SyntaxProperty = "Property";
+	var SyntaxUnaryExpression = "UnaryExpression";
+	var MessageUnexpectedToken = "Unexpected token %0";
+	var MessageUnexpectedNumber = "Unexpected number";
+	var MessageUnexpectedString = "Unexpected string";
+	var MessageUnexpectedIdentifier = "Unexpected identifier";
+	var MessageUnexpectedReserved = "Unexpected reserved word";
+	var MessageUnexpectedEOS = "Unexpected end of input";
+	var MessageInvalidRegExp = "Invalid regular expression";
+	var MessageUnterminatedRegExp = "Invalid regular expression: missing /";
+	var MessageStrictOctalLiteral = "Octal literals are not allowed in strict mode.";
+	var MessageStrictDuplicateProperty = "Duplicate data property in object literal not allowed in strict mode";
+	var ILLEGAL$1 = "ILLEGAL";
+	var DISABLED = "Disabled.";
+	var RegexNonAsciiIdentifierStart = /* @__PURE__ */ new RegExp("[\\xAA\\xB5\\xBA\\xC0-\\xD6\\xD8-\\xF6\\xF8-\\u02C1\\u02C6-\\u02D1\\u02E0-\\u02E4\\u02EC\\u02EE\\u0370-\\u0374\\u0376\\u0377\\u037A-\\u037D\\u037F\\u0386\\u0388-\\u038A\\u038C\\u038E-\\u03A1\\u03A3-\\u03F5\\u03F7-\\u0481\\u048A-\\u052F\\u0531-\\u0556\\u0559\\u0561-\\u0587\\u05D0-\\u05EA\\u05F0-\\u05F2\\u0620-\\u064A\\u066E\\u066F\\u0671-\\u06D3\\u06D5\\u06E5\\u06E6\\u06EE\\u06EF\\u06FA-\\u06FC\\u06FF\\u0710\\u0712-\\u072F\\u074D-\\u07A5\\u07B1\\u07CA-\\u07EA\\u07F4\\u07F5\\u07FA\\u0800-\\u0815\\u081A\\u0824\\u0828\\u0840-\\u0858\\u08A0-\\u08B2\\u0904-\\u0939\\u093D\\u0950\\u0958-\\u0961\\u0971-\\u0980\\u0985-\\u098C\\u098F\\u0990\\u0993-\\u09A8\\u09AA-\\u09B0\\u09B2\\u09B6-\\u09B9\\u09BD\\u09CE\\u09DC\\u09DD\\u09DF-\\u09E1\\u09F0\\u09F1\\u0A05-\\u0A0A\\u0A0F\\u0A10\\u0A13-\\u0A28\\u0A2A-\\u0A30\\u0A32\\u0A33\\u0A35\\u0A36\\u0A38\\u0A39\\u0A59-\\u0A5C\\u0A5E\\u0A72-\\u0A74\\u0A85-\\u0A8D\\u0A8F-\\u0A91\\u0A93-\\u0AA8\\u0AAA-\\u0AB0\\u0AB2\\u0AB3\\u0AB5-\\u0AB9\\u0ABD\\u0AD0\\u0AE0\\u0AE1\\u0B05-\\u0B0C\\u0B0F\\u0B10\\u0B13-\\u0B28\\u0B2A-\\u0B30\\u0B32\\u0B33\\u0B35-\\u0B39\\u0B3D\\u0B5C\\u0B5D\\u0B5F-\\u0B61\\u0B71\\u0B83\\u0B85-\\u0B8A\\u0B8E-\\u0B90\\u0B92-\\u0B95\\u0B99\\u0B9A\\u0B9C\\u0B9E\\u0B9F\\u0BA3\\u0BA4\\u0BA8-\\u0BAA\\u0BAE-\\u0BB9\\u0BD0\\u0C05-\\u0C0C\\u0C0E-\\u0C10\\u0C12-\\u0C28\\u0C2A-\\u0C39\\u0C3D\\u0C58\\u0C59\\u0C60\\u0C61\\u0C85-\\u0C8C\\u0C8E-\\u0C90\\u0C92-\\u0CA8\\u0CAA-\\u0CB3\\u0CB5-\\u0CB9\\u0CBD\\u0CDE\\u0CE0\\u0CE1\\u0CF1\\u0CF2\\u0D05-\\u0D0C\\u0D0E-\\u0D10\\u0D12-\\u0D3A\\u0D3D\\u0D4E\\u0D60\\u0D61\\u0D7A-\\u0D7F\\u0D85-\\u0D96\\u0D9A-\\u0DB1\\u0DB3-\\u0DBB\\u0DBD\\u0DC0-\\u0DC6\\u0E01-\\u0E30\\u0E32\\u0E33\\u0E40-\\u0E46\\u0E81\\u0E82\\u0E84\\u0E87\\u0E88\\u0E8A\\u0E8D\\u0E94-\\u0E97\\u0E99-\\u0E9F\\u0EA1-\\u0EA3\\u0EA5\\u0EA7\\u0EAA\\u0EAB\\u0EAD-\\u0EB0\\u0EB2\\u0EB3\\u0EBD\\u0EC0-\\u0EC4\\u0EC6\\u0EDC-\\u0EDF\\u0F00\\u0F40-\\u0F47\\u0F49-\\u0F6C\\u0F88-\\u0F8C\\u1000-\\u102A\\u103F\\u1050-\\u1055\\u105A-\\u105D\\u1061\\u1065\\u1066\\u106E-\\u1070\\u1075-\\u1081\\u108E\\u10A0-\\u10C5\\u10C7\\u10CD\\u10D0-\\u10FA\\u10FC-\\u1248\\u124A-\\u124D\\u1250-\\u1256\\u1258\\u125A-\\u125D\\u1260-\\u1288\\u128A-\\u128D\\u1290-\\u12B0\\u12B2-\\u12B5\\u12B8-\\u12BE\\u12C0\\u12C2-\\u12C5\\u12C8-\\u12D6\\u12D8-\\u1310\\u1312-\\u1315\\u1318-\\u135A\\u1380-\\u138F\\u13A0-\\u13F4\\u1401-\\u166C\\u166F-\\u167F\\u1681-\\u169A\\u16A0-\\u16EA\\u16EE-\\u16F8\\u1700-\\u170C\\u170E-\\u1711\\u1720-\\u1731\\u1740-\\u1751\\u1760-\\u176C\\u176E-\\u1770\\u1780-\\u17B3\\u17D7\\u17DC\\u1820-\\u1877\\u1880-\\u18A8\\u18AA\\u18B0-\\u18F5\\u1900-\\u191E\\u1950-\\u196D\\u1970-\\u1974\\u1980-\\u19AB\\u19C1-\\u19C7\\u1A00-\\u1A16\\u1A20-\\u1A54\\u1AA7\\u1B05-\\u1B33\\u1B45-\\u1B4B\\u1B83-\\u1BA0\\u1BAE\\u1BAF\\u1BBA-\\u1BE5\\u1C00-\\u1C23\\u1C4D-\\u1C4F\\u1C5A-\\u1C7D\\u1CE9-\\u1CEC\\u1CEE-\\u1CF1\\u1CF5\\u1CF6\\u1D00-\\u1DBF\\u1E00-\\u1F15\\u1F18-\\u1F1D\\u1F20-\\u1F45\\u1F48-\\u1F4D\\u1F50-\\u1F57\\u1F59\\u1F5B\\u1F5D\\u1F5F-\\u1F7D\\u1F80-\\u1FB4\\u1FB6-\\u1FBC\\u1FBE\\u1FC2-\\u1FC4\\u1FC6-\\u1FCC\\u1FD0-\\u1FD3\\u1FD6-\\u1FDB\\u1FE0-\\u1FEC\\u1FF2-\\u1FF4\\u1FF6-\\u1FFC\\u2071\\u207F\\u2090-\\u209C\\u2102\\u2107\\u210A-\\u2113\\u2115\\u2119-\\u211D\\u2124\\u2126\\u2128\\u212A-\\u212D\\u212F-\\u2139\\u213C-\\u213F\\u2145-\\u2149\\u214E\\u2160-\\u2188\\u2C00-\\u2C2E\\u2C30-\\u2C5E\\u2C60-\\u2CE4\\u2CEB-\\u2CEE\\u2CF2\\u2CF3\\u2D00-\\u2D25\\u2D27\\u2D2D\\u2D30-\\u2D67\\u2D6F\\u2D80-\\u2D96\\u2DA0-\\u2DA6\\u2DA8-\\u2DAE\\u2DB0-\\u2DB6\\u2DB8-\\u2DBE\\u2DC0-\\u2DC6\\u2DC8-\\u2DCE\\u2DD0-\\u2DD6\\u2DD8-\\u2DDE\\u2E2F\\u3005-\\u3007\\u3021-\\u3029\\u3031-\\u3035\\u3038-\\u303C\\u3041-\\u3096\\u309D-\\u309F\\u30A1-\\u30FA\\u30FC-\\u30FF\\u3105-\\u312D\\u3131-\\u318E\\u31A0-\\u31BA\\u31F0-\\u31FF\\u3400-\\u4DB5\\u4E00-\\u9FCC\\uA000-\\uA48C\\uA4D0-\\uA4FD\\uA500-\\uA60C\\uA610-\\uA61F\\uA62A\\uA62B\\uA640-\\uA66E\\uA67F-\\uA69D\\uA6A0-\\uA6EF\\uA717-\\uA71F\\uA722-\\uA788\\uA78B-\\uA78E\\uA790-\\uA7AD\\uA7B0\\uA7B1\\uA7F7-\\uA801\\uA803-\\uA805\\uA807-\\uA80A\\uA80C-\\uA822\\uA840-\\uA873\\uA882-\\uA8B3\\uA8F2-\\uA8F7\\uA8FB\\uA90A-\\uA925\\uA930-\\uA946\\uA960-\\uA97C\\uA984-\\uA9B2\\uA9CF\\uA9E0-\\uA9E4\\uA9E6-\\uA9EF\\uA9FA-\\uA9FE\\uAA00-\\uAA28\\uAA40-\\uAA42\\uAA44-\\uAA4B\\uAA60-\\uAA76\\uAA7A\\uAA7E-\\uAAAF\\uAAB1\\uAAB5\\uAAB6\\uAAB9-\\uAABD\\uAAC0\\uAAC2\\uAADB-\\uAADD\\uAAE0-\\uAAEA\\uAAF2-\\uAAF4\\uAB01-\\uAB06\\uAB09-\\uAB0E\\uAB11-\\uAB16\\uAB20-\\uAB26\\uAB28-\\uAB2E\\uAB30-\\uAB5A\\uAB5C-\\uAB5F\\uAB64\\uAB65\\uABC0-\\uABE2\\uAC00-\\uD7A3\\uD7B0-\\uD7C6\\uD7CB-\\uD7FB\\uF900-\\uFA6D\\uFA70-\\uFAD9\\uFB00-\\uFB06\\uFB13-\\uFB17\\uFB1D\\uFB1F-\\uFB28\\uFB2A-\\uFB36\\uFB38-\\uFB3C\\uFB3E\\uFB40\\uFB41\\uFB43\\uFB44\\uFB46-\\uFBB1\\uFBD3-\\uFD3D\\uFD50-\\uFD8F\\uFD92-\\uFDC7\\uFDF0-\\uFDFB\\uFE70-\\uFE74\\uFE76-\\uFEFC\\uFF21-\\uFF3A\\uFF41-\\uFF5A\\uFF66-\\uFFBE\\uFFC2-\\uFFC7\\uFFCA-\\uFFCF\\uFFD2-\\uFFD7\\uFFDA-\\uFFDC]");
+	var RegexNonAsciiIdentifierPart = /* @__PURE__ */ new RegExp("[\\xAA\\xB5\\xBA\\xC0-\\xD6\\xD8-\\xF6\\xF8-\\u02C1\\u02C6-\\u02D1\\u02E0-\\u02E4\\u02EC\\u02EE\\u0300-\\u0374\\u0376\\u0377\\u037A-\\u037D\\u037F\\u0386\\u0388-\\u038A\\u038C\\u038E-\\u03A1\\u03A3-\\u03F5\\u03F7-\\u0481\\u0483-\\u0487\\u048A-\\u052F\\u0531-\\u0556\\u0559\\u0561-\\u0587\\u0591-\\u05BD\\u05BF\\u05C1\\u05C2\\u05C4\\u05C5\\u05C7\\u05D0-\\u05EA\\u05F0-\\u05F2\\u0610-\\u061A\\u0620-\\u0669\\u066E-\\u06D3\\u06D5-\\u06DC\\u06DF-\\u06E8\\u06EA-\\u06FC\\u06FF\\u0710-\\u074A\\u074D-\\u07B1\\u07C0-\\u07F5\\u07FA\\u0800-\\u082D\\u0840-\\u085B\\u08A0-\\u08B2\\u08E4-\\u0963\\u0966-\\u096F\\u0971-\\u0983\\u0985-\\u098C\\u098F\\u0990\\u0993-\\u09A8\\u09AA-\\u09B0\\u09B2\\u09B6-\\u09B9\\u09BC-\\u09C4\\u09C7\\u09C8\\u09CB-\\u09CE\\u09D7\\u09DC\\u09DD\\u09DF-\\u09E3\\u09E6-\\u09F1\\u0A01-\\u0A03\\u0A05-\\u0A0A\\u0A0F\\u0A10\\u0A13-\\u0A28\\u0A2A-\\u0A30\\u0A32\\u0A33\\u0A35\\u0A36\\u0A38\\u0A39\\u0A3C\\u0A3E-\\u0A42\\u0A47\\u0A48\\u0A4B-\\u0A4D\\u0A51\\u0A59-\\u0A5C\\u0A5E\\u0A66-\\u0A75\\u0A81-\\u0A83\\u0A85-\\u0A8D\\u0A8F-\\u0A91\\u0A93-\\u0AA8\\u0AAA-\\u0AB0\\u0AB2\\u0AB3\\u0AB5-\\u0AB9\\u0ABC-\\u0AC5\\u0AC7-\\u0AC9\\u0ACB-\\u0ACD\\u0AD0\\u0AE0-\\u0AE3\\u0AE6-\\u0AEF\\u0B01-\\u0B03\\u0B05-\\u0B0C\\u0B0F\\u0B10\\u0B13-\\u0B28\\u0B2A-\\u0B30\\u0B32\\u0B33\\u0B35-\\u0B39\\u0B3C-\\u0B44\\u0B47\\u0B48\\u0B4B-\\u0B4D\\u0B56\\u0B57\\u0B5C\\u0B5D\\u0B5F-\\u0B63\\u0B66-\\u0B6F\\u0B71\\u0B82\\u0B83\\u0B85-\\u0B8A\\u0B8E-\\u0B90\\u0B92-\\u0B95\\u0B99\\u0B9A\\u0B9C\\u0B9E\\u0B9F\\u0BA3\\u0BA4\\u0BA8-\\u0BAA\\u0BAE-\\u0BB9\\u0BBE-\\u0BC2\\u0BC6-\\u0BC8\\u0BCA-\\u0BCD\\u0BD0\\u0BD7\\u0BE6-\\u0BEF\\u0C00-\\u0C03\\u0C05-\\u0C0C\\u0C0E-\\u0C10\\u0C12-\\u0C28\\u0C2A-\\u0C39\\u0C3D-\\u0C44\\u0C46-\\u0C48\\u0C4A-\\u0C4D\\u0C55\\u0C56\\u0C58\\u0C59\\u0C60-\\u0C63\\u0C66-\\u0C6F\\u0C81-\\u0C83\\u0C85-\\u0C8C\\u0C8E-\\u0C90\\u0C92-\\u0CA8\\u0CAA-\\u0CB3\\u0CB5-\\u0CB9\\u0CBC-\\u0CC4\\u0CC6-\\u0CC8\\u0CCA-\\u0CCD\\u0CD5\\u0CD6\\u0CDE\\u0CE0-\\u0CE3\\u0CE6-\\u0CEF\\u0CF1\\u0CF2\\u0D01-\\u0D03\\u0D05-\\u0D0C\\u0D0E-\\u0D10\\u0D12-\\u0D3A\\u0D3D-\\u0D44\\u0D46-\\u0D48\\u0D4A-\\u0D4E\\u0D57\\u0D60-\\u0D63\\u0D66-\\u0D6F\\u0D7A-\\u0D7F\\u0D82\\u0D83\\u0D85-\\u0D96\\u0D9A-\\u0DB1\\u0DB3-\\u0DBB\\u0DBD\\u0DC0-\\u0DC6\\u0DCA\\u0DCF-\\u0DD4\\u0DD6\\u0DD8-\\u0DDF\\u0DE6-\\u0DEF\\u0DF2\\u0DF3\\u0E01-\\u0E3A\\u0E40-\\u0E4E\\u0E50-\\u0E59\\u0E81\\u0E82\\u0E84\\u0E87\\u0E88\\u0E8A\\u0E8D\\u0E94-\\u0E97\\u0E99-\\u0E9F\\u0EA1-\\u0EA3\\u0EA5\\u0EA7\\u0EAA\\u0EAB\\u0EAD-\\u0EB9\\u0EBB-\\u0EBD\\u0EC0-\\u0EC4\\u0EC6\\u0EC8-\\u0ECD\\u0ED0-\\u0ED9\\u0EDC-\\u0EDF\\u0F00\\u0F18\\u0F19\\u0F20-\\u0F29\\u0F35\\u0F37\\u0F39\\u0F3E-\\u0F47\\u0F49-\\u0F6C\\u0F71-\\u0F84\\u0F86-\\u0F97\\u0F99-\\u0FBC\\u0FC6\\u1000-\\u1049\\u1050-\\u109D\\u10A0-\\u10C5\\u10C7\\u10CD\\u10D0-\\u10FA\\u10FC-\\u1248\\u124A-\\u124D\\u1250-\\u1256\\u1258\\u125A-\\u125D\\u1260-\\u1288\\u128A-\\u128D\\u1290-\\u12B0\\u12B2-\\u12B5\\u12B8-\\u12BE\\u12C0\\u12C2-\\u12C5\\u12C8-\\u12D6\\u12D8-\\u1310\\u1312-\\u1315\\u1318-\\u135A\\u135D-\\u135F\\u1380-\\u138F\\u13A0-\\u13F4\\u1401-\\u166C\\u166F-\\u167F\\u1681-\\u169A\\u16A0-\\u16EA\\u16EE-\\u16F8\\u1700-\\u170C\\u170E-\\u1714\\u1720-\\u1734\\u1740-\\u1753\\u1760-\\u176C\\u176E-\\u1770\\u1772\\u1773\\u1780-\\u17D3\\u17D7\\u17DC\\u17DD\\u17E0-\\u17E9\\u180B-\\u180D\\u1810-\\u1819\\u1820-\\u1877\\u1880-\\u18AA\\u18B0-\\u18F5\\u1900-\\u191E\\u1920-\\u192B\\u1930-\\u193B\\u1946-\\u196D\\u1970-\\u1974\\u1980-\\u19AB\\u19B0-\\u19C9\\u19D0-\\u19D9\\u1A00-\\u1A1B\\u1A20-\\u1A5E\\u1A60-\\u1A7C\\u1A7F-\\u1A89\\u1A90-\\u1A99\\u1AA7\\u1AB0-\\u1ABD\\u1B00-\\u1B4B\\u1B50-\\u1B59\\u1B6B-\\u1B73\\u1B80-\\u1BF3\\u1C00-\\u1C37\\u1C40-\\u1C49\\u1C4D-\\u1C7D\\u1CD0-\\u1CD2\\u1CD4-\\u1CF6\\u1CF8\\u1CF9\\u1D00-\\u1DF5\\u1DFC-\\u1F15\\u1F18-\\u1F1D\\u1F20-\\u1F45\\u1F48-\\u1F4D\\u1F50-\\u1F57\\u1F59\\u1F5B\\u1F5D\\u1F5F-\\u1F7D\\u1F80-\\u1FB4\\u1FB6-\\u1FBC\\u1FBE\\u1FC2-\\u1FC4\\u1FC6-\\u1FCC\\u1FD0-\\u1FD3\\u1FD6-\\u1FDB\\u1FE0-\\u1FEC\\u1FF2-\\u1FF4\\u1FF6-\\u1FFC\\u200C\\u200D\\u203F\\u2040\\u2054\\u2071\\u207F\\u2090-\\u209C\\u20D0-\\u20DC\\u20E1\\u20E5-\\u20F0\\u2102\\u2107\\u210A-\\u2113\\u2115\\u2119-\\u211D\\u2124\\u2126\\u2128\\u212A-\\u212D\\u212F-\\u2139\\u213C-\\u213F\\u2145-\\u2149\\u214E\\u2160-\\u2188\\u2C00-\\u2C2E\\u2C30-\\u2C5E\\u2C60-\\u2CE4\\u2CEB-\\u2CF3\\u2D00-\\u2D25\\u2D27\\u2D2D\\u2D30-\\u2D67\\u2D6F\\u2D7F-\\u2D96\\u2DA0-\\u2DA6\\u2DA8-\\u2DAE\\u2DB0-\\u2DB6\\u2DB8-\\u2DBE\\u2DC0-\\u2DC6\\u2DC8-\\u2DCE\\u2DD0-\\u2DD6\\u2DD8-\\u2DDE\\u2DE0-\\u2DFF\\u2E2F\\u3005-\\u3007\\u3021-\\u302F\\u3031-\\u3035\\u3038-\\u303C\\u3041-\\u3096\\u3099\\u309A\\u309D-\\u309F\\u30A1-\\u30FA\\u30FC-\\u30FF\\u3105-\\u312D\\u3131-\\u318E\\u31A0-\\u31BA\\u31F0-\\u31FF\\u3400-\\u4DB5\\u4E00-\\u9FCC\\uA000-\\uA48C\\uA4D0-\\uA4FD\\uA500-\\uA60C\\uA610-\\uA62B\\uA640-\\uA66F\\uA674-\\uA67D\\uA67F-\\uA69D\\uA69F-\\uA6F1\\uA717-\\uA71F\\uA722-\\uA788\\uA78B-\\uA78E\\uA790-\\uA7AD\\uA7B0\\uA7B1\\uA7F7-\\uA827\\uA840-\\uA873\\uA880-\\uA8C4\\uA8D0-\\uA8D9\\uA8E0-\\uA8F7\\uA8FB\\uA900-\\uA92D\\uA930-\\uA953\\uA960-\\uA97C\\uA980-\\uA9C0\\uA9CF-\\uA9D9\\uA9E0-\\uA9FE\\uAA00-\\uAA36\\uAA40-\\uAA4D\\uAA50-\\uAA59\\uAA60-\\uAA76\\uAA7A-\\uAAC2\\uAADB-\\uAADD\\uAAE0-\\uAAEF\\uAAF2-\\uAAF6\\uAB01-\\uAB06\\uAB09-\\uAB0E\\uAB11-\\uAB16\\uAB20-\\uAB26\\uAB28-\\uAB2E\\uAB30-\\uAB5A\\uAB5C-\\uAB5F\\uAB64\\uAB65\\uABC0-\\uABEA\\uABEC\\uABED\\uABF0-\\uABF9\\uAC00-\\uD7A3\\uD7B0-\\uD7C6\\uD7CB-\\uD7FB\\uF900-\\uFA6D\\uFA70-\\uFAD9\\uFB00-\\uFB06\\uFB13-\\uFB17\\uFB1D-\\uFB28\\uFB2A-\\uFB36\\uFB38-\\uFB3C\\uFB3E\\uFB40\\uFB41\\uFB43\\uFB44\\uFB46-\\uFBB1\\uFBD3-\\uFD3D\\uFD50-\\uFD8F\\uFD92-\\uFDC7\\uFDF0-\\uFDFB\\uFE00-\\uFE0F\\uFE20-\\uFE2D\\uFE33\\uFE34\\uFE4D-\\uFE4F\\uFE70-\\uFE74\\uFE76-\\uFEFC\\uFF10-\\uFF19\\uFF21-\\uFF3A\\uFF3F\\uFF41-\\uFF5A\\uFF66-\\uFFBE\\uFFC2-\\uFFC7\\uFFCA-\\uFFCF\\uFFD2-\\uFFD7\\uFFDA-\\uFFDC]");
 	function assert(condition, message) {
 		/* istanbul ignore next */
 		if (!condition) throw new Error("ASSERT: " + message);
@@ -87794,7 +88035,7 @@ f 5/6/6 1/12/6 8/11/6`;
 	function codegen(opt) {
 		opt = opt || {};
 		const allowed = opt.allowed ? toSet(opt.allowed) : {}, forbidden = opt.forbidden ? toSet(opt.forbidden) : {}, constants = opt.constants || Constants, functions = (opt.functions || Functions)(visit), globalvar = opt.globalvar, fieldvar = opt.fieldvar, outputGlobal = isFunction(globalvar) ? globalvar : (id) => `${globalvar}["${id}"]`;
-		new Set([...Object.getOwnPropertyNames(Object.prototype).filter((name) => typeof Object.prototype[name] === "function"), "__proto__"]);
+		[...Object.getOwnPropertyNames(Object.prototype).filter((name) => typeof Object.prototype[name] === "function")];
 		let globals = {}, fields = {}, memberDepth = 0;
 		function visit(ast) {
 			if (isString(ast)) return ast;
@@ -87880,7 +88121,18 @@ f 5/6/6 1/12/6 8/11/6`;
 	var And = "and";
 	var SelectionId = "_vgsid_";
 	var $selectionId = field$1(SelectionId);
-	var TYPE_ENUM = "E", TYPE_RANGE_INC = "R", TYPE_RANGE_EXC = "R-E", TYPE_RANGE_LE = "R-LE", TYPE_RANGE_RE = "R-RE", TYPE_PRED_LT = "E-LT", TYPE_PRED_LTE = "E-LTE", TYPE_PRED_GT = "E-GT", TYPE_PRED_GTE = "E-GTE", TYPE_PRED_VALID = "E-VALID", TYPE_PRED_ONE_OF = "E-ONE", UNIT_INDEX = "index:unit";
+	var TYPE_ENUM = "E";
+	var TYPE_RANGE_INC = "R";
+	var TYPE_RANGE_EXC = "R-E";
+	var TYPE_RANGE_LE = "R-LE";
+	var TYPE_RANGE_RE = "R-RE";
+	var TYPE_PRED_LT = "E-LT";
+	var TYPE_PRED_LTE = "E-LTE";
+	var TYPE_PRED_GT = "E-GT";
+	var TYPE_PRED_GTE = "E-GTE";
+	var TYPE_PRED_VALID = "E-VALID";
+	var TYPE_PRED_ONE_OF = "E-ONE";
+	var UNIT_INDEX = "index:unit";
 	function testPoint(datum, entry) {
 		var fields = entry.fields, values = entry.values, n = fields.length, i = 0, dval, f;
 		for (; i < n; ++i) {
@@ -87948,7 +88200,9 @@ f 5/6/6 1/12/6 8/11/6`;
 		}
 		return n && intersect;
 	}
-	var bisect = bisector($selectionId), bisectLeft = bisect.left, bisectRight = bisect.right;
+	var bisect = bisector($selectionId);
+	var bisectLeft = bisect.left;
+	var bisectRight = bisect.right;
 	function selectionIdTest(name, datum, op) {
 		const data = this.context.data[name], entries = data ? data.values.value : [], unitIdx = data ? data[UNIT_INDEX] && data[UNIT_INDEX].value : void 0, intersect = op === Intersect, value = $selectionId(datum), index = bisectLeft(entries, value);
 		if (index === entries.length) return false;
@@ -88598,7 +88852,10 @@ f 5/6/6 1/12/6 8/11/6`;
 		"xy",
 		"x",
 		"y"
-	], eventPrefix = "event.vega.", thisPrefix = "this.", astVisitors = {};
+	];
+	var eventPrefix = "event.vega.";
+	var thisPrefix = "this.";
+	var astVisitors = {};
 	var codegenParams = {
 		forbidden: ["_"],
 		allowed: [
@@ -88688,7 +88945,8 @@ f 5/6/6 1/12/6 8/11/6`;
 		(spec.updates || []).forEach((entry) => ctx.parseUpdate(entry));
 		return ctx.resolve();
 	}
-	var Skip$2 = toSet(["rule"]), Swap = toSet([
+	var Skip$2 = toSet(["rule"]);
+	var Swap = toSet([
 		"group",
 		"image",
 		"rect"
@@ -89297,7 +89555,10 @@ f 5/6/6 1/12/6 8/11/6`;
 			y: (item) => xy(item)[1]
 		};
 	}
-	var VIEW$1 = "view", TIMER = "timer", WINDOW = "window", NO_TRAP = { trap: false };
+	var VIEW$1 = "view";
+	var TIMER = "timer";
+	var WINDOW = "window";
+	var NO_TRAP = { trap: false };
 	/**
 	* Initialize event handling configuration.
 	* @param {object} config - The configuration settings.
@@ -89417,7 +89678,9 @@ f 5/6/6 1/12/6 8/11/6`;
 		if (text != null) el.textContent = text;
 		return el;
 	}
-	var BindClass = "vega-bind", NameClass = "vega-bind-name", RadioClass = "vega-bind-radio";
+	var BindClass = "vega-bind";
+	var NameClass = "vega-bind-name";
+	var RadioClass = "vega-bind-radio";
 	/**
 	* Bind a signal to an external HTML input element. The resulting two-way
 	* binding will propagate input changes to signals, and propagate signal
@@ -89736,7 +89999,10 @@ f 5/6/6 1/12/6 8/11/6`;
 		if (!has$2(scales, name)) error("Unrecognized scale or projection: " + name);
 		return scales[name].value;
 	}
-	var Width = "width", Height = "height", Padding = "padding", Skip$1 = { skip: true };
+	var Width = "width";
+	var Height = "height";
+	var Padding = "padding";
+	var Skip$1 = { skip: true };
 	function viewWidth(view, width) {
 		var a = view.autosize(), p = view.padding();
 		return width - (a && a.contains === Padding ? p.left + p.right : 0);
@@ -90139,7 +90405,17 @@ f 5/6/6 1/12/6 8/11/6`;
 	});
 	//#endregion
 	//#region ../../node_modules/vega-event-selector/build/vega-event-selector.js
-	var VIEW = "view", LBRACK = "[", RBRACK = "]", LBRACE = "{", RBRACE = "}", COLON = ":", COMMA = ",", NAME = "@", GT = ">", ILLEGAL = /[[\]{}]/, DEFAULT_MARKS = {
+	var VIEW = "view";
+	var LBRACK = "[";
+	var RBRACK = "]";
+	var LBRACE = "{";
+	var RBRACE = "}";
+	var COLON = ":";
+	var COMMA = ",";
+	var NAME = "@";
+	var GT = ">";
+	var ILLEGAL = /[[\]{}]/;
+	var DEFAULT_MARKS = {
 		"*": 1,
 		arc: 1,
 		area: 1,
@@ -90154,7 +90430,8 @@ f 5/6/6 1/12/6 8/11/6`;
 		text: 1,
 		trail: 1
 	};
-	var DEFAULT_SOURCE, MARKS;
+	var DEFAULT_SOURCE;
+	var MARKS;
 	/**
 	* Parse an event selector string.
 	* Returns an array of event stream definitions.
@@ -90468,7 +90745,8 @@ f 5/6/6 1/12/6 8/11/6`;
 		extend(params, expr.$params);
 		return expr.$expr;
 	}
-	var OUTER = "outer", OUTER_INVALID = [
+	var OUTER = "outer";
+	var OUTER_INVALID = [
 		"value",
 		"update",
 		"init",
@@ -91041,7 +91319,8 @@ f 5/6/6 1/12/6 8/11/6`;
 			encode
 		}, userEncode);
 	}
-	var alignExpr = `datum.${Perc}<=0?"${Left}":datum.${Perc}>=1?"${Right}":"${Center}"`, baselineExpr = `datum.${Perc}<=0?"${Bottom}":datum.${Perc}>=1?"${Top}":"${Middle}"`;
+	var alignExpr = `datum.${Perc}<=0?"${Left}":datum.${Perc}>=1?"${Right}":"${Center}"`;
+	var baselineExpr = `datum.${Perc}<=0?"${Bottom}":datum.${Perc}>=1?"${Top}":"${Middle}"`;
 	function legendGradientLabels(spec, config, userEncode, dataRef) {
 		const _ = lookup(spec, config), vertical = _.isVertical(), thickness = encoder(_.gradientThickness()), length = _.gradientLength();
 		let overlap = _("labelOverlap"), enter, update, u, v, adjust = "";
@@ -91237,7 +91516,15 @@ f 5/6/6 1/12/6 8/11/6`;
 			}
 		};
 	}
-	var isL = "item.orient === \"left\"", isR = "item.orient === \"right\"", isLR = `(${isL} || ${isR})`, isVG = `datum.vgrad && ${isLR}`, baseline = anchorExpr("\"top\"", "\"bottom\"", "\"middle\""), exprAlign = `datum.vgrad && ${isR} ? (${anchorExpr("\"right\"", "\"left\"", "\"center\"")}) : (${isLR} && !(datum.vgrad && ${isL})) ? "left" : ${alignExpr$1}`, exprAnchor = `item._anchor || (${isLR} ? "middle" : "start")`, exprAngle = `${isVG} ? (${isL} ? -90 : 90) : 0`, exprBaseline = `${isLR} ? (datum.vgrad ? (${isR} ? "bottom" : "top") : ${baseline}) : "top"`;
+	var isL = "item.orient === \"left\"";
+	var isR = "item.orient === \"right\"";
+	var isLR = `(${isL} || ${isR})`;
+	var isVG = `datum.vgrad && ${isLR}`;
+	var baseline = anchorExpr("\"top\"", "\"bottom\"", "\"middle\"");
+	var exprAlign = `datum.vgrad && ${isR} ? (${anchorExpr("\"right\"", "\"left\"", "\"center\"")}) : (${isLR} && !(datum.vgrad && ${isL})) ? "left" : ${alignExpr$1}`;
+	var exprAnchor = `item._anchor || (${isLR} ? "middle" : "start")`;
+	var exprAngle = `${isVG} ? (${isL} ? -90 : 90) : 0`;
+	var exprBaseline = `${isLR} ? (datum.vgrad ? (${isR} ? "bottom" : "top") : ${baseline}) : "top"`;
 	function legendTitle(spec, config, userEncode, dataRef) {
 		const _ = lookup(spec, config);
 		const encode = {
