@@ -1191,7 +1191,16 @@
 	function Color$2() {}
 	var darker = .7;
 	var brighter = 1 / darker;
-	var reI = "\\s*([+-]?\\d+)\\s*", reN = "\\s*([+-]?(?:\\d*\\.)?\\d+(?:[eE][+-]?\\d+)?)\\s*", reP = "\\s*([+-]?(?:\\d*\\.)?\\d+(?:[eE][+-]?\\d+)?)%\\s*", reHex = /^#([0-9a-f]{3,8})$/, reRgbInteger = new RegExp(`^rgb\\(${reI},${reI},${reI}\\)$`), reRgbPercent = new RegExp(`^rgb\\(${reP},${reP},${reP}\\)$`), reRgbaInteger = new RegExp(`^rgba\\(${reI},${reI},${reI},${reN}\\)$`), reRgbaPercent = new RegExp(`^rgba\\(${reP},${reP},${reP},${reN}\\)$`), reHslPercent = new RegExp(`^hsl\\(${reN},${reP},${reP}\\)$`), reHslaPercent = new RegExp(`^hsla\\(${reN},${reP},${reP},${reN}\\)$`);
+	var reI = "\\s*([+-]?\\d+)\\s*";
+	var reN = "\\s*([+-]?(?:\\d*\\.)?\\d+(?:[eE][+-]?\\d+)?)\\s*";
+	var reP = "\\s*([+-]?(?:\\d*\\.)?\\d+(?:[eE][+-]?\\d+)?)%\\s*";
+	var reHex = /^#([0-9a-f]{3,8})$/;
+	var reRgbInteger = new RegExp(`^rgb\\(${reI},${reI},${reI}\\)$`);
+	var reRgbPercent = new RegExp(`^rgb\\(${reP},${reP},${reP}\\)$`);
+	var reRgbaInteger = new RegExp(`^rgba\\(${reI},${reI},${reI},${reN}\\)$`);
+	var reRgbaPercent = new RegExp(`^rgba\\(${reP},${reP},${reP},${reN}\\)$`);
+	var reHslPercent = new RegExp(`^hsl\\(${reN},${reP},${reP}\\)$`);
+	var reHslaPercent = new RegExp(`^hsla\\(${reN},${reP},${reP},${reN}\\)$`);
 	var named = {
 		aliceblue: 15792383,
 		antiquewhite: 16444375,
@@ -7293,9 +7302,9 @@
 		zoom(zoomDelta, x, y) {
 			this.unproject(this._vec3, x, y, 1);
 			normalize$3(this._vec3, this._vec3);
-			const distance$2 = zoomDelta * distance(this._combinedPosition, this.modelPosition);
+			const distance$1 = zoomDelta * distance(this._combinedPosition, this.modelPosition);
 			transformQuat(this._vec3, this._vec3, this._orbitRotation);
-			this._zoom(this._vec3, distance$2);
+			this._zoom(this._vec3, distance$1);
 		}
 		_twist(axis, angle) {}
 		twist(angle, x, y) {}
@@ -7332,8 +7341,8 @@
 			transformMat4$2(position, position, this._inverseVMatrices[0]);
 		}
 		translate(translationDelta) {
-			const distance$1 = distance(this.modelPosition, this._combinedPosition);
-			const height = 2 * Math.tan(this._core.config.fov / 2) * distance$1 / this.height;
+			const distance$2 = distance(this.modelPosition, this._combinedPosition);
+			const height = 2 * Math.tan(this._core.config.fov / 2) * distance$2 / this.height;
 			set$3(this._vec3, height * translationDelta[0], -height * translationDelta[1], 0);
 			transformQuat(this._vec3, this._vec3, this._combinedRotation);
 			transformQuat(this._vec3, this._vec3, this._orbitRotation);
@@ -10230,7 +10239,7 @@ f 5/6/6 1/12/6 8/11/6`;
 	*/
 	var Quad$2 = class {
 		static positions(transform) {
-			const positions = new Float32Array(12);
+			const positions = /* @__PURE__ */ new Float32Array(12);
 			const position = create$3();
 			for (let i = 0; i < 4; i++) {
 				set$3(position, this.POSITIONS[i * 3], this.POSITIONS[i * 3 + 1], this.POSITIONS[i * 3 + 2]);
@@ -19717,7 +19726,7 @@ f 5/6/6 1/12/6 8/11/6`;
 			this._config = new Config$1();
 			this._quad = new Quad$1();
 			this._lasso = new Lasso$2();
-			this._pickedPixels = new Uint8Array(4);
+			this._pickedPixels = /* @__PURE__ */ new Uint8Array(4);
 			this._pickedIdColor = create$2();
 			this._mat3 = create$5();
 			this._directionToCamera = create$3();
@@ -23244,7 +23253,7 @@ f 5/6/6 1/12/6 8/11/6`;
 			this._config = new Config();
 			this._quad = new Quad();
 			this._lasso = new Lasso();
-			this._pickedPixels = new Uint8Array(4);
+			this._pickedPixels = /* @__PURE__ */ new Uint8Array(4);
 			this._pickedIdColor = create$2();
 			this._position = create$3();
 			this._direction = create$3();
@@ -26659,7 +26668,10 @@ f 5/6/6 1/12/6 8/11/6`;
 				}
 				cam(tm);
 			}
-			if (cameraTransitioner.isTransitioning) cam(cameraTransitioner.elapse(elapsedTime, transitionDurations.view, true));
+			if (cameraTransitioner.isTransitioning) {
+				const t = cameraTransitioner.elapse(elapsedTime, transitionDurations.view, true);
+				cam(t);
+			}
 		};
 	}
 	function setTransitionTimeAxesVisibility(transistion2dOnly, core) {
@@ -28379,7 +28391,9 @@ f 5/6/6 1/12/6 8/11/6`;
 	bisector(number$1).center;
 	//#endregion
 	//#region ../../node_modules/d3-array/src/ticks.js
-	var e10 = Math.sqrt(50), e5 = Math.sqrt(10), e2 = Math.sqrt(2);
+	var e10 = Math.sqrt(50);
+	var e5 = Math.sqrt(10);
+	var e2 = Math.sqrt(2);
 	function tickSpec(start, stop, count) {
 		const step = (stop - start) / Math.max(0, count), power = Math.floor(Math.log10(step)), error = step / Math.pow(10, power), factor = error >= e10 ? 10 : error >= e5 ? 5 : error >= e2 ? 2 : 1;
 		let i1, i2, inc;
@@ -28535,7 +28549,8 @@ f 5/6/6 1/12/6 8/11/6`;
 	}
 	//#endregion
 	//#region ../../node_modules/d3-interpolate/src/string.js
-	var reA = /[-+]?(?:\d+\.?\d*|\.?\d+)(?:[eE][-+]?\d+)?/g, reB = new RegExp(reA.source, "g");
+	var reA = /[-+]?(?:\d+\.?\d*|\.?\d+)(?:[eE][-+]?\d+)?/g;
+	var reB = new RegExp(reA.source, "g");
 	function zero(b) {
 		return function() {
 			return b;
@@ -28818,7 +28833,8 @@ f 5/6/6 1/12/6 8/11/6`;
 	}
 	//#endregion
 	//#region ../../node_modules/d3-format/src/locale.js
-	var map$2 = Array.prototype.map, prefixes$1 = [
+	var map$2 = Array.prototype.map;
+	var prefixes$1 = [
 		"y",
 		"z",
 		"a",
@@ -29071,7 +29087,8 @@ f 5/6/6 1/12/6 8/11/6`;
 					}[transition.dimension];
 					const values = new Float64Array(currentData.length);
 					currentData.forEach((datum, i) => {
-						values[i] = positions[datum[GL_ORDINAL]];
+						const glOrdinal = datum[GL_ORDINAL];
+						values[i] = positions[glOrdinal];
 					});
 					const stats = getStats(values, null, "number", true);
 					const scale = linear(range).domain([stats.min, stats.max]);
@@ -32168,7 +32185,7 @@ f 5/6/6 1/12/6 8/11/6`;
 	* Copyright (c) Microsoft Corporation.
 	* Licensed under the MIT License.
 	*/
-	var version = "4.1.9";
+	var version = "4.1.10";
 	//#endregion
 	//#region dist/es6/dialogs/settings.js
 	/*!
@@ -33134,7 +33151,8 @@ f 5/6/6 1/12/6 8/11/6`;
 	}
 	//#endregion
 	//#region node_modules/d3-format/src/locale.js
-	var map = Array.prototype.map, prefixes = [
+	var map = Array.prototype.map;
+	var prefixes = [
 		"y",
 		"z",
 		"a",
@@ -38357,12 +38375,14 @@ f 5/6/6 1/12/6 8/11/6`;
 						const selectedItemIndex = Object.assign({}, this.state.selectedItemIndex);
 						const sideTabId = SideTabId.ChartType;
 						resetSelectedItemIndex(selectedItemIndex);
+						const resetSnapshots = optionsOrPrefs === null || optionsOrPrefs === void 0 ? void 0 : optionsOrPrefs.resetSnapshots;
 						const newState = Object.assign({
 							camera: void 0,
 							columns: {},
 							dataFile,
 							dataContent,
-							snapshots: dataContent.snapshots || this.state.snapshots,
+							snapshots: dataContent.snapshots || (resetSnapshots ? [] : this.state.snapshots),
+							selectedSnapshotIndex: resetSnapshots || dataContent.snapshots ? -1 : this.state.selectedSnapshotIndex,
 							autoCompleteDistinctValues: {},
 							filteredData: null,
 							tooltipExclusions: optionsOrPrefs && optionsOrPrefs.tooltipExclusions || [],
