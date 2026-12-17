@@ -210,6 +210,7 @@ export function ColumnMap(props: Props) {
             {props.prefix}
             {!props.hideDropdown && (
                 <Dropdown
+                    searchable
                     componentRef={props.componentRef}
                     collapseLabel={props.collapseLabel}
                     disabled={props.disabled}
