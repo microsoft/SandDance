@@ -25,16 +25,19 @@ export function Dropdown(props: IDropdownProps) {
         for (const option of props.options) {
             if (option.itemType === base.fluentUI.DropdownMenuItemType.Header) {
                 header = option.key;
-            } else if (option.text.toLocaleLowerCase().includes(query)) {
+            } else if (!option.hidden && option.text.toLocaleLowerCase().includes(query)) {
                 matchingHeaders.add(header);
             }
         }
-        // Keep the original options and indices so filtering cannot change the selection.
+        // Preserve indices while letting Fluent UI count only visible choices for ARIA.
+        newProps.options = props.options.map(option => {
+            const matches = option.itemType === base.fluentUI.DropdownMenuItemType.Header
+                ? matchingHeaders.has(option.key)
+                : option.text.toLocaleLowerCase().includes(query);
+            return query && !matches ? { ...option, hidden: true } : option;
+        });
         newProps.onRenderItem = (option, render) => {
-            if (query && option.itemType === base.fluentUI.DropdownMenuItemType.Header
-                && !matchingHeaders.has(option.key)) return null;
-            if (query && option.itemType !== base.fluentUI.DropdownMenuItemType.Header
-                && !option.text.toLocaleLowerCase().includes(query)) return null;
+            if (option.hidden) return null;
             return props.onRenderItem ? props.onRenderItem(option, render) : render(option);
         };
         newProps.onRenderList = (listProps, render) => (
