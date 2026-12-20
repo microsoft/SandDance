@@ -145,6 +145,7 @@ function _BackgroundImageEditor(_props: Props) {
                             onRenderSuffix={(a) => {
                                 return (
                                     <IconButton
+                                        disabled={getDefault() == null}
                                         iconName='ScaleVolume'
                                         themePalette={props.themePalette}
                                         title='Use data extent' //TODO
@@ -232,16 +233,11 @@ function _BackgroundImageEditor(_props: Props) {
                 const { state, props } = this;
                 const { explorer } = props;
                 const { backgroundImageColumnBounds } = state;
-                let valid = true;
-                const dimensions: SandDance.types.Dimension2D[] = ['x', 'y'];
                 const dataExtents: DataExtent[] = ['max', 'min'];
-                [state.xCol, state.yCol].forEach(c => dimensions.forEach(dimension => dataExtents.forEach(dataExtent => {
-                    const bounds = backgroundImageColumnBounds.filter(b => b.columnName === c.name && b.dataExtent === dataExtent && b.dimension === dimension)[0];
-                    if (!bounds.valid) {
-                        valid = false;
-                    }
-                })));
-                const readyToApply = explorer.imageHolder.img && valid;    //TODO if not already applied
+                const hasValidBounds = (column: SandDance.types.Column, dimension: SandDance.types.Dimension2D) =>
+                    dataExtents.every(dataExtent => backgroundImageColumnBounds.some(b =>
+                        b.columnName === column?.name && b.dataExtent === dataExtent && b.dimension === dimension && b.valid));
+                const readyToApply = explorer.imageHolder.img && hasValidBounds(state.xCol, 'x') && hasValidBounds(state.yCol, 'y');    //TODO if not already applied
                 this.setState({ readyToApply });
             }, 0);
         }

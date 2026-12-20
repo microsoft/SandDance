@@ -35,7 +35,7 @@ export function assignTransitionStagger(transition: Transition, currentData: obj
                     currentData.forEach((datum, i) => {
                         values[i] = datum[transition.column.name];
                     });
-                    const stats = getStats(currentData, transition.column);
+                    const stats = getStats(values, null, 'number', true);
                     const scale = scaleLinear(range).domain([stats.min, stats.max]);
                     currentData.forEach((datum, i) => {
                         const glOrdinal = datum[GL_ORDINAL] as number;

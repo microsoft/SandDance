@@ -37,6 +37,7 @@ export function getStats(data: object[] | Float64Array, ...args: any[]) {
     };
     const columnIsString = columnType === 'string';
     let sum = 0;
+    let numericCount = 0;
     for (let i = 0; i < data.length; i++) {
         const row = data[i];
         const value = columnName == null ? row : row[columnName];
@@ -47,7 +48,7 @@ export function getStats(data: object[] | Float64Array, ...args: any[]) {
         } else if (value != null) {
             stats.nonNull++;
         }
-        const num = +value;
+        const num = columnQuantitative && (value == null || (typeof value === 'string' && !value.trim())) ? NaN : +value;
         distinctMap[value] = true;
         if (!isNaN(num)) {
             if (stats.max === null || num > stats.max) {
@@ -57,6 +58,7 @@ export function getStats(data: object[] | Float64Array, ...args: any[]) {
                 stats.min = num;
             }
             sum += num;
+            numericCount++;
         }
         // hex codes, ex. #003300, are parsed as dates
         if ((columnType === 'date' || columnIsString) && !stats.hasColorData && isColor(value)) {
@@ -64,7 +66,7 @@ export function getStats(data: object[] | Float64Array, ...args: any[]) {
         }
     }
     if (columnQuantitative) {
-        stats.mean = data.length > 0 && (sum / data.length);
+        stats.mean = numericCount > 0 ? sum / numericCount : null;
         stats.hasNegative = detectNegative(columnName, data);
         if (columnType === 'integer') {
             stats.isSequential = detectSequentialColumn(columnName, data);
