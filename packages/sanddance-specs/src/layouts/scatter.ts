@@ -270,7 +270,7 @@ export class Scatter extends Layout {
                     false,
                     showAxes,
                 );
-                if (shouldBeIntegralBinStep(column)) {
+                if (!(backgroundImageExtents && xyz !== 'z') && shouldBeIntegralBinStep(column)) {
                     scale.bins = { step: 1 };
                 }
             } else {

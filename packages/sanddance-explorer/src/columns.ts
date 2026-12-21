@@ -110,10 +110,10 @@ export function getBackgroundImageColumnBounds(columns: SandDance.types.Column[]
         return {
             columnName: column.name,
             dimension,
-            valid: true,
+            valid: numericValue != null,
             dataExtent,
             numericValue,
-            stringValue: numericValue.toString(),
+            stringValue: numericValue?.toString() ?? '',
         };
     };
     const dataExtents: DataExtent[] = ['max', 'min'];
