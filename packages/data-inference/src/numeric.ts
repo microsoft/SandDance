@@ -10,7 +10,7 @@ export function isQuantitative(column: Column) {
 }
 
 export function detectNegative(columnName: string | number, data: object[] | Float64Array) {
-    for (let i = 1; i < data.length; i++) {
+    for (let i = 0; i < data.length; i++) {
         const value = columnName == null ? data[i] : data[i][columnName];
         if (value < 0) return true;
     }
