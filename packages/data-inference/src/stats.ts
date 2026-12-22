@@ -40,11 +40,7 @@ export function getStats(data: object[] | Float64Array, ...args: any[]) {
     for (let i = 0; i < data.length; i++) {
         const row = data[i];
         const value = columnName == null ? row : row[columnName];
-        if (columnIsString) {
-            if (value !== '') {
-                stats.nonNull++;
-            }
-        } else if (value != null) {
+        if (value != null && (!columnIsString || value !== '')) {
             stats.nonNull++;
         }
         const num = +value;
