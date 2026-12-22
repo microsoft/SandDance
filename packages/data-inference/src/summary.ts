@@ -40,20 +40,20 @@ class Table {
         return ' '.repeat(num);
     }
 
-    private groupColumns(): string[][] {
+    private groupColumns(): number[][] {
         let cumulativeWidth = 0;
-        const columnGroups: string[][] = [];
-        let currentGroup: string[] = [];
+        const columnGroups: number[][] = [];
+        let currentGroup: number[] = [];
 
-        this.columns.forEach((col, idx) => {
+        this.columns.forEach((_, idx) => {
             const columnSpace = this.columnWidths[idx] + 1; // account for one space between columns
             if (cumulativeWidth + columnSpace > this.maxWidth && currentGroup.length > 0) {
                 columnGroups.push(currentGroup);
                 cumulativeWidth = columnSpace;
-                currentGroup = [col];
+                currentGroup = [idx];
             } else {
                 cumulativeWidth += columnSpace;
-                currentGroup.push(col);
+                currentGroup.push(idx);
             }
         });
 
@@ -64,9 +64,8 @@ class Table {
         return columnGroups;
     }
 
-    private formatRow(row: string[], group: string[]): string {
-        return group.map(col => {
-            const idx = this.columns.indexOf(col);
+    private formatRow(row: string[], group: number[]): string {
+        return group.map(idx => {
             const cellValue = row[idx] == null ? '' : row[idx].toString();
             return this.align === 'right'
                 ? cellValue.padStart(this.columnWidths[idx], ' ')
@@ -74,17 +73,17 @@ class Table {
         }).join(this.createSpaces(1));
     }
 
-    private formatHeader(group: string[]): string {
-        return group.map(col => {
-            const idx = this.columns.indexOf(col);
+    private formatHeader(group: number[]): string {
+        return group.map(idx => {
+            const col = this.columns[idx];
             return this.align === 'right'
                 ? col.padStart(this.columnWidths[idx], ' ')
                 : col.padEnd(this.columnWidths[idx], ' ');
         }).join(this.createSpaces(1));
     }
 
-    private underlineHeader(group: string[]): string {
-        return group.map(col => '-'.repeat(this.columnWidths[this.columns.indexOf(col)])).join(this.createSpaces(1));
+    private underlineHeader(group: number[]): string {
+        return group.map(idx => '-'.repeat(this.columnWidths[idx])).join(this.createSpaces(1));
     }
 
     public render(): string {
