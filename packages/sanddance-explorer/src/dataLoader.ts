@@ -11,6 +11,17 @@ import {
 } from './interfaces';
 import { SandDance } from '@msrvida/sanddance-react';
 
+// Only skip unambiguous preambles. A hash can start a real header (#id,name)
+// or a one-column file, and quoted values can contain newlines and hashes.
+function skipCsvPreamble(text: string) {
+    const preamble = /^\uFEFF?(?:#[^,"\r\n]*(?:\r\n?|\n))+/.exec(text);
+    if (!preamble) {
+        return text;
+    }
+    const csv = text.slice(preamble[0].length);
+    return /^(?:"(?:[^"\r\n]|"")*"|[^,"\r\n]*),/.test(csv) ? csv : text;
+}
+
 export const loadDataFile = (dataFile: DataFile, columnTypes?: SandDance.types.ColumnTypeMap) => new Promise<DataContent>((resolve, reject) => {
     const vega = SandDance.VegaMorphCharts.base.vega;
     const loader = vega.loader();
@@ -18,7 +29,8 @@ export const loadDataFile = (dataFile: DataFile, columnTypes?: SandDance.types.C
     function handleRawText(text: string) {
         let data: object[];
         try {
-            data = vega.read(text, { type: dataFile.type, parse: {} });
+            const content = dataFile.type === 'csv' ? skipCsvPreamble(text) : text;
+            data = vega.read(content, { type: dataFile.type, parse: {} });
         }
         catch (e) {
             reject(e);
