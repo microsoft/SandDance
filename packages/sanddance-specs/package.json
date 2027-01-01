@@ -22,6 +22,7 @@
     "deploy": "tsc -p ./uitest/ && node ./scripts/deploy.js",
     "uitest-watch": "tsc -p ./uitest/ -w",
     "deploy-watch": "npm-run-all --parallel bundle-watch uitest-watch",
+    "test": "node --test test/scatter-point-size.mjs",
     "test2": "node -r esm ./test/perf.js",
     "remove-vega": "npm un vega-typings",
     "patch-after-vega-upgrade": "npm version patch"
